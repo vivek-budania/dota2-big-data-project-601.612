@@ -1,0 +1,27 @@
+# Optional macOS fallback when Docker cannot bind-mount Documents.
+# Set BETTY_BIND_ROOT to a staged copy; compute settings stay in compose.yaml.
+x-staged: &staged
+  - ${BETTY_BIND_ROOT:?Set BETTY_BIND_ROOT}/src:/opt/betty/src:ro
+  - ${BETTY_BIND_ROOT}/phase3:/opt/betty/phase3:ro
+  - ${BETTY_BIND_ROOT}/scripts:/opt/betty/scripts:ro
+  - ${BETTY_BIND_ROOT}/config:/opt/betty/config:ro
+  - ${BETTY_BIND_ROOT}/docker:/opt/betty/docker:ro
+  - ${BETTY_BIND_ROOT}/docker-runtime/evidence:/opt/betty/evidence
+
+services:
+  spark-master:
+    volumes: *staged
+  spark-worker:
+    volumes: *staged
+  jars-init:
+    volumes:
+      - ${BETTY_BIND_ROOT}/docker:/opt/betty/docker:ro
+      - ${BETTY_BIND_ROOT}/.cache/ivy/jars:/seed-jars:ro
+  minio-init:
+    volumes:
+      - ${BETTY_BIND_ROOT}/src:/opt/betty/src:ro
+      - ${BETTY_BIND_ROOT}/scripts:/opt/betty/scripts:ro
+      - ${BETTY_BIND_ROOT}/config:/opt/betty/config:ro
+      - ${BETTY_BIND_ROOT}/docker:/opt/betty/docker:ro
+      - ${BETTY_BIND_ROOT}/data:/opt/betty/data:ro
+      - ${BETTY_BIND_ROOT}/docker-runtime/evidence:/opt/betty/evidence

@@ -1,0 +1,12 @@
+.git
+.venv
+.cache
+.env
+data
+minio-data
+artifacts
+evidence
+docker-runtime
+**/__pycache__
+**/.env
+**/*.pyc

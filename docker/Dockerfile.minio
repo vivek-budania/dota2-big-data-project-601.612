@@ -1,0 +1,9 @@
+FROM golang:1.27.4-alpine AS build
+ENV CGO_ENABLED=0 GOMAXPROCS=2 GOFLAGS=-p=1 GOMEMLIMIT=512MiB GOTOOLCHAIN=local
+RUN --mount=type=cache,target=/go/pkg/mod \
+    --mount=type=cache,target=/root/.cache/go-build \
+    GOBIN=/out go install github.com/minio/minio@RELEASE.2025-10-15T17-29-55Z
+FROM python:3.12.14-slim-bookworm
+COPY --from=build /out/minio /usr/local/bin/minio
+RUN mkdir -p /data
+ENTRYPOINT ["/usr/local/bin/minio"]

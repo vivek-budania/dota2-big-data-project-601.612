@@ -1,0 +1,19 @@
+--- before/dota2_project.py
++++ after/dota2_project.py
+@@ -10 +10 @@
+-      /opt/betty/phase3/before/dota2_project.py --part 0
++      /opt/betty/phase3/after/dota2_project.py --part 0
+@@ -346,0 +347 @@
++    origins = F.broadcast(origins)
+@@ -406,0 +408 @@
++    origins = F.broadcast(origins)
+@@ -455,0 +458,2 @@
++    # Keep each match together for aggregation and the timeline.
++    ticks = ticks.repartition(256, "match_id")
+@@ -526,0 +531 @@
++    bounds = F.broadcast(bounds)
+@@ -655,2 +660,2 @@
+-            "match_partitions": 0,
+-            "broadcast_bounds": False,
++            "match_partitions": (256 if args.part == "3" else 0),
++            "broadcast_bounds": (args.part in {"1", "2", "4"}),

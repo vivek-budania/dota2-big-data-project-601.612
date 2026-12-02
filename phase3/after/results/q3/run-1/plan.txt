@@ -1,0 +1,274 @@
+== Physical Plan ==
+AdaptiveSparkPlan (43)
++- Sort (42)
+   +- Exchange (41)
+      +- HashAggregate (40)
+         +- Exchange (39)
+            +- HashAggregate (38)
+               +- Project (37)
+                  +- BroadcastHashJoin Inner BuildRight (36)
+                     :- Project (32)
+                     :  +- SortMergeJoin LeftOuter (31)
+                     :     :- Filter (14)
+                     :     :  +- SortAggregate (13)
+                     :     :     +- SortAggregate (12)
+                     :     :        +- Sort (11)
+                     :     :           +- Project (10)
+                     :     :              +- Filter (9)
+                     :     :                 +- HashAggregate (8)
+                     :     :                    +- HashAggregate (7)
+                     :     :                       +- HashAggregate (6)
+                     :     :                          +- HashAggregate (5)
+                     :     :                             +- Exchange (4)
+                     :     :                                +- Project (3)
+                     :     :                                   +- Filter (2)
+                     :     :                                      +- Scan parquet  (1)
+                     :     +- Sort (30)
+                     :        +- HashAggregate (29)
+                     :           +- HashAggregate (28)
+                     :              +- Project (27)
+                     :                 +- Window (26)
+                     :                    +- Sort (25)
+                     :                       +- Project (24)
+                     :                          +- Filter (23)
+                     :                             +- HashAggregate (22)
+                     :                                +- HashAggregate (21)
+                     :                                   +- HashAggregate (20)
+                     :                                      +- HashAggregate (19)
+                     :                                         +- Exchange (18)
+                     :                                            +- Project (17)
+                     :                                               +- Filter (16)
+                     :                                                  +- Scan parquet  (15)
+                     +- BroadcastExchange (35)
+                        +- Filter (34)
+                           +- Scan parquet  (33)
+
+
+(1) Scan parquet 
+Output [5]: [match_id#0L, tick#1, game_time#2, slot#3, net_worth#12]
+Batched: true
+Location: InMemoryFileIndex [s3a://betty/raw/ticks]
+PushedFilters: [IsNotNull(slot), GreaterThanOrEqual(slot,0), LessThanOrEqual(slot,9), IsNotNull(match_id)]
+ReadSchema: struct<match_id:bigint,tick:int,game_time:double,slot:tinyint,net_worth:int>
+
+(2) Filter
+Input [5]: [match_id#0L, tick#1, game_time#2, slot#3, net_worth#12]
+Condition : (((isnotnull(slot#3) AND (slot#3 >= 0)) AND (slot#3 <= 9)) AND isnotnull(match_id#0L))
+
+(3) Project
+Output [5]: [match_id#0L, slot#3, tick#1, game_time#2, net_worth#12]
+Input [5]: [match_id#0L, tick#1, game_time#2, slot#3, net_worth#12]
+
+(4) Exchange
+Input [5]: [match_id#0L, slot#3, tick#1, game_time#2, net_worth#12]
+Arguments: hashpartitioning(match_id#0L, 256), REPARTITION_BY_NUM, [plan_id=92]
+
+(5) HashAggregate
+Input [5]: [match_id#0L, slot#3, tick#1, game_time#2, net_worth#12]
+Keys [3]: [match_id#0L, tick#1, slot#3]
+Functions [5]: [partial_count(1), partial_count(net_worth#12), partial_max(game_time#2), partial_sum(CASE WHEN (slot#3 < 5) THEN net_worth#12 ELSE -net_worth#12 END), partial_sum(net_worth#12)]
+Aggregate Attributes [5]: [count(1)#222L, count(net_worth#12)#224L, max(game_time#2)#225, sum(CASE WHEN (slot#3 < 5) THEN net_worth#12 ELSE -net_worth#12 END)#227L, sum(net_worth#12)#226L]
+Results [8]: [match_id#0L, tick#1, slot#3, count#341L, count#343L, max#345, sum#347L, sum#349L]
+
+(6) HashAggregate
+Input [8]: [match_id#0L, tick#1, slot#3, count#341L, count#343L, max#345, sum#347L, sum#349L]
+Keys [3]: [match_id#0L, tick#1, slot#3]
+Functions [5]: [merge_count(1), merge_count(net_worth#12), merge_max(game_time#2), merge_sum(CASE WHEN (slot#3 < 5) THEN net_worth#12 ELSE -net_worth#12 END), merge_sum(net_worth#12)]
+Aggregate Attributes [5]: [count(1)#222L, count(net_worth#12)#224L, max(game_time#2)#225, sum(CASE WHEN (slot#3 < 5) THEN net_worth#12 ELSE -net_worth#12 END)#227L, sum(net_worth#12)#226L]
+Results [8]: [match_id#0L, tick#1, slot#3, count#341L, count#343L, max#345, sum#347L, sum#349L]
+
+(7) HashAggregate
+Input [8]: [match_id#0L, tick#1, slot#3, count#341L, count#343L, max#345, sum#347L, sum#349L]
+Keys [2]: [match_id#0L, tick#1]
+Functions [6]: [merge_count(1), merge_count(net_worth#12), merge_max(game_time#2), merge_sum(CASE WHEN (slot#3 < 5) THEN net_worth#12 ELSE -net_worth#12 END), merge_sum(net_worth#12), partial_count(distinct slot#3)]
+Aggregate Attributes [6]: [count(1)#222L, count(net_worth#12)#224L, max(game_time#2)#225, sum(CASE WHEN (slot#3 < 5) THEN net_worth#12 ELSE -net_worth#12 END)#227L, sum(net_worth#12)#226L, count(slot#3)#223L]
+Results [8]: [match_id#0L, tick#1, count#341L, count#343L, max#345, sum#347L, sum#349L, count#352L]
+
+(8) HashAggregate
+Input [8]: [match_id#0L, tick#1, count#341L, count#343L, max#345, sum#347L, sum#349L, count#352L]
+Keys [2]: [match_id#0L, tick#1]
+Functions [6]: [count(1), count(net_worth#12), max(game_time#2), sum(CASE WHEN (slot#3 < 5) THEN net_worth#12 ELSE -net_worth#12 END), sum(net_worth#12), count(distinct slot#3)]
+Aggregate Attributes [6]: [count(1)#222L, count(net_worth#12)#224L, max(game_time#2)#225, sum(CASE WHEN (slot#3 < 5) THEN net_worth#12 ELSE -net_worth#12 END)#227L, sum(net_worth#12)#226L, count(slot#3)#223L]
+Results [8]: [match_id#0L, tick#1, count(1)#222L AS players#211L, count(slot#3)#223L AS slots#212L, count(net_worth#12)#224L AS wealth_present#213L, max(game_time#2)#225 AS game_time#214, sum(CASE WHEN (slot#3 < 5) THEN net_worth#12 ELSE -net_worth#12 END)#227L AS lead#215L, sum(net_worth#12)#226L AS total_wealth#216L]
+
+(9) Filter
+Input [8]: [match_id#0L, tick#1, players#211L, slots#212L, wealth_present#213L, game_time#214, lead#215L, total_wealth#216L]
+Condition : ((((isnotnull(total_wealth#216L) AND (players#211L = 10)) AND (slots#212L = 10)) AND (wealth_present#213L = 10)) AND (total_wealth#216L > 0))
+
+(10) Project
+Output [5]: [match_id#0L, tick#1, game_time#214, lead#215L, total_wealth#216L]
+Input [8]: [match_id#0L, tick#1, players#211L, slots#212L, wealth_present#213L, game_time#214, lead#215L, total_wealth#216L]
+
+(11) Sort
+Input [5]: [match_id#0L, tick#1, game_time#214, lead#215L, total_wealth#216L]
+Arguments: [match_id#0L ASC NULLS FIRST], false, 0
+
+(12) SortAggregate
+Input [5]: [match_id#0L, tick#1, game_time#214, lead#215L, total_wealth#216L]
+Keys [1]: [match_id#0L]
+Functions [3]: [partial_min(game_time#214), partial_max(game_time#214), partial_max_by((cast(abs(lead#215L) as double) / cast(total_wealth#216L as double)), struct(game_time, game_time#214, tick, tick#1))]
+Aggregate Attributes [4]: [min#332, max#333, valueWithExtremumOrdering#334, extremumOrdering#335]
+Results [5]: [match_id#0L, min#336, max#337, valueWithExtremumOrdering#338, extremumOrdering#339]
+
+(13) SortAggregate
+Input [5]: [match_id#0L, min#336, max#337, valueWithExtremumOrdering#338, extremumOrdering#339]
+Keys [1]: [match_id#0L]
+Functions [3]: [min(game_time#214), max(game_time#214), max_by((cast(abs(lead#215L) as double) / cast(total_wealth#216L as double)), struct(game_time, game_time#214, tick, tick#1))]
+Aggregate Attributes [3]: [min(game_time#214)#239, max(game_time#214)#240, max_by((cast(abs(lead#215L) as double) / cast(total_wealth#216L as double)), struct(game_time, game_time#214, tick, tick#1))#241]
+Results [4]: [match_id#0L, min(game_time#214)#239 AS first_time#228, max(game_time#214)#240 AS last_time#229, max_by((cast(abs(lead#215L) as double) / cast(total_wealth#216L as double)), struct(game_time, game_time#214, tick, tick#1))#241 AS final_relative_gap#230]
+
+(14) Filter
+Input [4]: [match_id#0L, first_time#228, last_time#229, final_relative_gap#230]
+Condition : ((isnotnull(last_time#229) AND isnotnull(first_time#228)) AND (((last_time#229 - first_time#228) / 60.0) > 0.0))
+
+(15) Scan parquet 
+Output [5]: [match_id#256L, tick#257, game_time#258, slot#259, net_worth#268]
+Batched: true
+Location: InMemoryFileIndex [s3a://betty/raw/ticks]
+PushedFilters: [IsNotNull(slot), GreaterThanOrEqual(slot,0), LessThanOrEqual(slot,9), IsNotNull(match_id)]
+ReadSchema: struct<match_id:bigint,tick:int,game_time:double,slot:tinyint,net_worth:int>
+
+(16) Filter
+Input [5]: [match_id#256L, tick#257, game_time#258, slot#259, net_worth#268]
+Condition : (((isnotnull(slot#259) AND (slot#259 >= 0)) AND (slot#259 <= 9)) AND isnotnull(match_id#256L))
+
+(17) Project
+Output [5]: [match_id#256L, slot#259, tick#257, game_time#258, net_worth#268]
+Input [5]: [match_id#256L, tick#257, game_time#258, slot#259, net_worth#268]
+
+(18) Exchange
+Input [5]: [match_id#256L, slot#259, tick#257, game_time#258, net_worth#268]
+Arguments: hashpartitioning(match_id#256L, 256), REPARTITION_BY_NUM, [plan_id=105]
+
+(19) HashAggregate
+Input [5]: [match_id#256L, slot#259, tick#257, game_time#258, net_worth#268]
+Keys [3]: [match_id#256L, tick#257, slot#259]
+Functions [5]: [partial_count(1), partial_count(net_worth#268), partial_max(game_time#258), partial_sum(CASE WHEN (slot#259 < 5) THEN net_worth#268 ELSE -net_worth#268 END), partial_sum(net_worth#268)]
+Aggregate Attributes [5]: [count(1)#222L, count(net_worth#268)#224L, max(game_time#258)#225, sum(CASE WHEN (slot#259 < 5) THEN net_worth#268 ELSE -net_worth#268 END)#227L, sum(net_worth#268)#226L]
+Results [8]: [match_id#256L, tick#257, slot#259, count#341L, count#357L, max#359, sum#361L, sum#363L]
+
+(20) HashAggregate
+Input [8]: [match_id#256L, tick#257, slot#259, count#341L, count#357L, max#359, sum#361L, sum#363L]
+Keys [3]: [match_id#256L, tick#257, slot#259]
+Functions [5]: [merge_count(1), merge_count(net_worth#268), merge_max(game_time#258), merge_sum(CASE WHEN (slot#259 < 5) THEN net_worth#268 ELSE -net_worth#268 END), merge_sum(net_worth#268)]
+Aggregate Attributes [5]: [count(1)#222L, count(net_worth#268)#224L, max(game_time#258)#225, sum(CASE WHEN (slot#259 < 5) THEN net_worth#268 ELSE -net_worth#268 END)#227L, sum(net_worth#268)#226L]
+Results [8]: [match_id#256L, tick#257, slot#259, count#341L, count#357L, max#359, sum#361L, sum#363L]
+
+(21) HashAggregate
+Input [8]: [match_id#256L, tick#257, slot#259, count#341L, count#357L, max#359, sum#361L, sum#363L]
+Keys [2]: [match_id#256L, tick#257]
+Functions [6]: [merge_count(1), merge_count(net_worth#268), merge_max(game_time#258), merge_sum(CASE WHEN (slot#259 < 5) THEN net_worth#268 ELSE -net_worth#268 END), merge_sum(net_worth#268), partial_count(distinct slot#259)]
+Aggregate Attributes [6]: [count(1)#222L, count(net_worth#268)#224L, max(game_time#258)#225, sum(CASE WHEN (slot#259 < 5) THEN net_worth#268 ELSE -net_worth#268 END)#227L, sum(net_worth#268)#226L, count(slot#259)#223L]
+Results [8]: [match_id#256L, tick#257, count#341L, count#357L, max#359, sum#361L, sum#363L, count#366L]
+
+(22) HashAggregate
+Input [8]: [match_id#256L, tick#257, count#341L, count#357L, max#359, sum#361L, sum#363L, count#366L]
+Keys [2]: [match_id#256L, tick#257]
+Functions [6]: [count(1), count(net_worth#268), max(game_time#258), sum(CASE WHEN (slot#259 < 5) THEN net_worth#268 ELSE -net_worth#268 END), sum(net_worth#268), count(distinct slot#259)]
+Aggregate Attributes [6]: [count(1)#222L, count(net_worth#268)#224L, max(game_time#258)#225, sum(CASE WHEN (slot#259 < 5) THEN net_worth#268 ELSE -net_worth#268 END)#227L, sum(net_worth#268)#226L, count(slot#259)#223L]
+Results [8]: [match_id#256L, tick#257, count(1)#222L AS players#290L, count(slot#259)#223L AS slots#291L, count(net_worth#268)#224L AS wealth_present#292L, max(game_time#258)#225 AS game_time#293, sum(CASE WHEN (slot#259 < 5) THEN net_worth#268 ELSE -net_worth#268 END)#227L AS lead#294L, sum(net_worth#268)#226L AS total_wealth#295L]
+
+(23) Filter
+Input [8]: [match_id#256L, tick#257, players#290L, slots#291L, wealth_present#292L, game_time#293, lead#294L, total_wealth#295L]
+Condition : ((((((isnotnull(total_wealth#295L) AND isnotnull(lead#294L)) AND (players#290L = 10)) AND (slots#291L = 10)) AND (wealth_present#292L = 10)) AND (total_wealth#295L > 0)) AND (abs(lead#294L) >= 1000))
+
+(24) Project
+Output [4]: [match_id#256L, tick#257, game_time#293, SIGNUM(cast(lead#294L as double)) AS lead_sign#242]
+Input [8]: [match_id#256L, tick#257, players#290L, slots#291L, wealth_present#292L, game_time#293, lead#294L, total_wealth#295L]
+
+(25) Sort
+Input [4]: [match_id#256L, tick#257, game_time#293, lead_sign#242]
+Arguments: [match_id#256L ASC NULLS FIRST, game_time#293 ASC NULLS FIRST, tick#257 ASC NULLS FIRST], false, 0
+
+(26) Window
+Input [4]: [match_id#256L, tick#257, game_time#293, lead_sign#242]
+Arguments: [lag(lead_sign#242, -1, null) windowspecdefinition(match_id#256L, game_time#293 ASC NULLS FIRST, tick#257 ASC NULLS FIRST, specifiedwindowframe(RowFrame, -1, -1)) AS previous_sign#243], [match_id#256L], [game_time#293 ASC NULLS FIRST, tick#257 ASC NULLS FIRST]
+
+(27) Project
+Output [3]: [match_id#256L, lead_sign#242, previous_sign#243]
+Input [5]: [match_id#256L, tick#257, game_time#293, lead_sign#242, previous_sign#243]
+
+(28) HashAggregate
+Input [3]: [match_id#256L, lead_sign#242, previous_sign#243]
+Keys [1]: [match_id#256L]
+Functions [1]: [partial_sum(CASE WHEN (isnotnull(previous_sign#243) AND NOT (lead_sign#242 = previous_sign#243)) THEN 1 ELSE 0 END)]
+Aggregate Attributes [1]: [sum#354L]
+Results [2]: [match_id#256L, sum#355L]
+
+(29) HashAggregate
+Input [2]: [match_id#256L, sum#355L]
+Keys [1]: [match_id#256L]
+Functions [1]: [sum(CASE WHEN (isnotnull(previous_sign#243) AND NOT (lead_sign#242 = previous_sign#243)) THEN 1 ELSE 0 END)]
+Aggregate Attributes [1]: [sum(CASE WHEN (isnotnull(previous_sign#243) AND NOT (lead_sign#242 = previous_sign#243)) THEN 1 ELSE 0 END)#255L]
+Results [2]: [match_id#256L, sum(CASE WHEN (isnotnull(previous_sign#243) AND NOT (lead_sign#242 = previous_sign#243)) THEN 1 ELSE 0 END)#255L AS reversals#244L]
+
+(30) Sort
+Input [2]: [match_id#256L, reversals#244L]
+Arguments: [match_id#256L ASC NULLS FIRST], false, 0
+
+(31) SortMergeJoin
+Left keys [1]: [match_id#0L]
+Right keys [1]: [match_id#256L]
+Join type: LeftOuter
+Join condition: None
+
+(32) Project
+Output [5]: [match_id#0L, first_time#228, last_time#229, final_relative_gap#230, coalesce(reversals#244L, 0) AS reversals#297L]
+Input [6]: [match_id#0L, first_time#228, last_time#229, final_relative_gap#230, match_id#256L, reversals#244L]
+
+(33) Scan parquet 
+Output [2]: [match_id#35L, duration_sec#40L]
+Batched: true
+Location: InMemoryFileIndex [s3a://betty/raw/matches.parquet]
+PushedFilters: [IsNotNull(match_id)]
+ReadSchema: struct<match_id:bigint,duration_sec:bigint>
+
+(34) Filter
+Input [2]: [match_id#35L, duration_sec#40L]
+Condition : isnotnull(match_id#35L)
+
+(35) BroadcastExchange
+Input [2]: [match_id#35L, duration_sec#40L]
+Arguments: HashedRelationBroadcastMode(List(input[0, bigint, false]),false), [plan_id=147]
+
+(36) BroadcastHashJoin
+Left keys [1]: [match_id#0L]
+Right keys [1]: [match_id#35L]
+Join type: Inner
+Join condition: None
+
+(37) Project
+Output [4]: [final_relative_gap#230, reversals#297L, (cast(reversals#297L as double) / ((last_time#229 - first_time#228) / 60.0)) AS reversals_per_minute#299, CASE WHEN (duration_sec#40L < 1800) THEN under30min WHEN (duration_sec#40L < 2400) THEN 30to40min ELSE 40plusmin END AS duration_band#300]
+Input [7]: [match_id#0L, first_time#228, last_time#229, final_relative_gap#230, reversals#297L, match_id#35L, duration_sec#40L]
+
+(38) HashAggregate
+Input [4]: [final_relative_gap#230, reversals#297L, reversals_per_minute#299, duration_band#300]
+Keys [1]: [duration_band#300]
+Functions [4]: [partial_count(1), partial_avg(reversals#297L), partial_avg(reversals_per_minute#299), partial_avg(final_relative_gap#230)]
+Aggregate Attributes [7]: [count#318L, sum#319, count#320L, sum#321, count#322L, sum#323, count#324L]
+Results [8]: [duration_band#300, count#325L, sum#326, count#327L, sum#328, count#329L, sum#330, count#331L]
+
+(39) Exchange
+Input [8]: [duration_band#300, count#325L, sum#326, count#327L, sum#328, count#329L, sum#330, count#331L]
+Arguments: hashpartitioning(duration_band#300, 64), ENSURE_REQUIREMENTS, [plan_id=152]
+
+(40) HashAggregate
+Input [8]: [duration_band#300, count#325L, sum#326, count#327L, sum#328, count#329L, sum#330, count#331L]
+Keys [1]: [duration_band#300]
+Functions [4]: [count(1), avg(reversals#297L), avg(reversals_per_minute#299), avg(final_relative_gap#230)]
+Aggregate Attributes [4]: [count(1)#314L, avg(reversals#297L)#315, avg(reversals_per_minute#299)#316, avg(final_relative_gap#230)#317]
+Results [5]: [duration_band#300, count(1)#314L AS matches#301L, avg(reversals#297L)#315 AS mean_reversals#302, avg(reversals_per_minute#299)#316 AS mean_reversals_per_observed_minute#303, avg(final_relative_gap#230)#317 AS mean_final_relative_gap#304]
+
+(41) Exchange
+Input [5]: [duration_band#300, matches#301L, mean_reversals#302, mean_reversals_per_observed_minute#303, mean_final_relative_gap#304]
+Arguments: rangepartitioning(duration_band#300 ASC NULLS FIRST, 64), ENSURE_REQUIREMENTS, [plan_id=155]
+
+(42) Sort
+Input [5]: [duration_band#300, matches#301L, mean_reversals#302, mean_reversals_per_observed_minute#303, mean_final_relative_gap#304]
+Arguments: [duration_band#300 ASC NULLS FIRST], true, 0
+
+(43) AdaptiveSparkPlan
+Output [5]: [duration_band#300, matches#301L, mean_reversals#302, mean_reversals_per_observed_minute#303, mean_final_relative_gap#304]
+Arguments: isFinalPlan=false
+
+

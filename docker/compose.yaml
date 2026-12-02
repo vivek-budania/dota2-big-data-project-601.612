@@ -1,0 +1,142 @@
+name: betty-project
+
+x-project-env: &project-env
+  MINIO_ENDPOINT: http://minio:9000
+  MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Run scripts/setup_env.sh}
+  MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Run scripts/setup_env.sh}
+  SPARK_MASTER: spark://spark-master:7077
+  SPARK_DRIVER_MEMORY: ${DRIVER_MEM}
+  SPARK_DAEMON_MEMORY: ${DAEMON_MEM}
+  SPARK_NO_DAEMONIZE: "true"
+  BETTY_S3_JARS_PRELOADED: "1"
+  SPARK_UI_BIND_ADDRESS: 0.0.0.0
+  PYSPARK_PYTHON: /usr/local/bin/python3
+
+x-project-mounts: &project-mounts
+  - ../src:/opt/betty/src:ro
+  - ../phase3:/opt/betty/phase3:ro
+  - ../scripts:/opt/betty/scripts:ro
+  - ../config:/opt/betty/config:ro
+  - .:/opt/betty/docker:ro
+  - ../docker-runtime/evidence:/opt/betty/evidence
+  - spark-events:/opt/betty/artifacts/events
+  - spark-work:/opt/spark/work
+  - spark-jars:/opt/spark/extra-jars:ro
+
+services:
+  spark-master:
+    image: ${SPARK_IMAGE}
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    command: [/opt/spark/bin/spark-class, org.apache.spark.deploy.master.Master, --host, spark-master, --port, "7077", --webui-port, "8080"]
+    environment:
+      <<: *project-env
+      SPARK_LOCAL_IP: spark-master
+      SPARK_DRIVER_HOST: spark-master
+      SPARK_DRIVER_BIND_ADDRESS: 0.0.0.0
+    volumes: *project-mounts
+    ports:
+      - 127.0.0.1:${PORT_MASTER_UI}:8080
+      - 127.0.0.1:${PORT_MASTER}:7077
+      - 127.0.0.1:${PORT_DRIVER_UI}:4040
+      - 127.0.0.1:${PORT_DRIVER_UI_ALT}:4041
+    depends_on:
+      jars-init: {condition: service_completed_successfully}
+      minio-init: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD, bash, -c, "</dev/tcp/spark-master/8080"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  spark-worker:
+    image: ${SPARK_IMAGE}
+    pull_policy: never
+    command: [/opt/spark/bin/spark-class, org.apache.spark.deploy.worker.Worker, "spark://spark-master:7077", --webui-port, "8081"]
+    environment:
+      <<: *project-env
+      SPARK_LOCAL_IP: spark-worker
+      SPARK_WORKER_CORES: ${WORKER_CORES}
+      SPARK_WORKER_MEMORY: ${WORKER_MEM}
+    volumes: *project-mounts
+    ports: ["127.0.0.1:${PORT_WORKER_UI}:8081"]
+    depends_on:
+      spark-master: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, bash, -c, "</dev/tcp/spark-worker/8081"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  history-server:
+    image: ${SPARK_IMAGE}
+    pull_policy: never
+    command: [/opt/spark/bin/spark-class, org.apache.spark.deploy.history.HistoryServer]
+    environment:
+      SPARK_DAEMON_MEMORY: ${DAEMON_MEM}
+      SPARK_LOCAL_IP: history-server
+      SPARK_HISTORY_OPTS: -Dspark.history.fs.logDirectory=/opt/betty/artifacts/events -Dspark.history.ui.port=18080 -Dspark.ui.bindAddress=0.0.0.0
+    volumes:
+      - spark-events:/opt/betty/artifacts/events:ro
+    ports: ["127.0.0.1:${PORT_HISTORY_UI}:18080"]
+    depends_on:
+      jars-init: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD, bash, -c, "</dev/tcp/history-server/18080"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  minio:
+    image: ${MINIO_IMAGE}
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.minio
+    command: [server, /data, --console-address, ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      GOMEMLIMIT: 128MiB
+    volumes: [minio-data:/data]
+    ports:
+      - 127.0.0.1:${PORT_MINIO_API}:9000
+      - 127.0.0.1:${PORT_MINIO_CONSOLE}:9001
+    healthcheck:
+      test: [CMD, python3, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9000/minio/health/live',timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  jars-init:
+    image: ${SPARK_IMAGE}
+    pull_policy: never
+    command: [python3, /opt/betty/docker/bootstrap.py, jars]
+    volumes:
+      - .:/opt/betty/docker:ro
+      - ../.cache/ivy/jars:/seed-jars:ro
+      - spark-jars:/opt/spark/extra-jars
+      - spark-events:/opt/betty/artifacts/events
+    restart: "no"
+
+  minio-init:
+    image: ${SPARK_IMAGE}
+    pull_policy: never
+    command: [python3, /opt/betty/docker/bootstrap.py, seed]
+    environment: *project-env
+    volumes:
+      - ../src:/opt/betty/src:ro
+      - ../scripts:/opt/betty/scripts:ro
+      - ../config:/opt/betty/config:ro
+      - ../data:/opt/betty/data:ro
+      - .:/opt/betty/docker:ro
+      - ../docker-runtime/evidence:/opt/betty/evidence
+    depends_on:
+      minio: {condition: service_healthy}
+    restart: "no"
+
+volumes:
+  minio-data:
+  spark-work:
+  spark-jars:
+  spark-events:

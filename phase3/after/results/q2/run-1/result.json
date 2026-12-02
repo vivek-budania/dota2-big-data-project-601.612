@@ -1,0 +1,30 @@
+{
+  "run": "phase3-all-20261127-q2-optimized-1",
+  "question": "q2",
+  "source": "s3a://betty/raw",
+  "output": "s3a://betty/results/phase3-all-20261127-q2-optimized-1/q2",
+  "application_id": "app-20261128034241-0005",
+  "spark_version": "4.0.1",
+  "master": "spark://spark-master:7077",
+  "aqe": "true",
+  "shuffle_partitions": "64",
+  "match_partitions": 0,
+  "broadcast_bounds": true,
+  "driver_memory": "768m",
+  "executor_memory": "1g",
+  "executor_cores": "2",
+  "started_utc": "2026-11-28T03:42:43.328273+00:00",
+  "seconds": 30.431600638999953,
+  "wall_clock_seconds": 30.431538820266724,
+  "clock_difference_seconds": -6.181873322930187e-05,
+  "clock_check_passed": true,
+  "result_checks_passed": true,
+  "result_rows": 1,
+  "result": [
+    {
+      "disagreement_matches": 1464,
+      "wealth_leader_wins": 876,
+      "wealth_leader_win_rate": 0.5983606557377049
+    }
+  ]
+}

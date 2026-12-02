@@ -1,0 +1,490 @@
+== Physical Plan ==
+AdaptiveSparkPlan (84)
++- == Final Plan ==
+   ResultQueryStage (49), Statistics(sizeInBytes=8.0 EiB)
+   +- Execute InsertIntoHadoopFsRelationCommand (48)
+      +- WriteFiles (47)
+         +- * HashAggregate (46)
+            +- ShuffleQueryStage (45), Statistics(sizeInBytes=40.0 B, rowCount=1)
+               +- Exchange (44)
+                  +- * HashAggregate (43)
+                     +- * Project (42)
+                        +- * BroadcastHashJoin Inner BuildRight (41)
+                           :- * Project (35)
+                           :  +- * Filter (34)
+                           :     +- * HashAggregate (33)
+                           :        +- AQEShuffleRead (32)
+                           :           +- ShuffleQueryStage (31), Statistics(sizeInBytes=1151.1 KiB, rowCount=1.84E+4)
+                           :              +- Exchange (30)
+                           :                 +- * HashAggregate (29)
+                           :                    +- * HashAggregate (28)
+                           :                       +- * HashAggregate (27)
+                           :                          +- * Project (26)
+                           :                             +- * Filter (25)
+                           :                                +- Window (24)
+                           :                                   +- WindowGroupLimit (23)
+                           :                                      +- * Sort (22)
+                           :                                         +- AQEShuffleRead (21)
+                           :                                            +- ShuffleQueryStage (20), Statistics(sizeInBytes=4.9 MiB, rowCount=9.22E+4)
+                           :                                               +- Exchange (19)
+                           :                                                  +- WindowGroupLimit (18)
+                           :                                                     +- * Sort (17)
+                           :                                                        +- * Project (16)
+                           :                                                           +- * BroadcastHashJoin Inner BuildRight (15)
+                           :                                                              :- * Filter (3)
+                           :                                                              :  +- * ColumnarToRow (2)
+                           :                                                              :     +- Scan parquet  (1)
+                           :                                                              +- BroadcastQueryStage (14), Statistics(sizeInBytes=1536.0 KiB, rowCount=9.39E+3)
+                           :                                                                 +- BroadcastExchange (13)
+                           :                                                                    +- * Filter (12)
+                           :                                                                       +- * HashAggregate (11)
+                           :                                                                          +- AQEShuffleRead (10)
+                           :                                                                             +- ShuffleQueryStage (9), Statistics(sizeInBytes=220.0 KiB, rowCount=9.39E+3)
+                           :                                                                                +- Exchange (8)
+                           :                                                                                   +- * HashAggregate (7)
+                           :                                                                                      +- * Filter (6)
+                           :                                                                                         +- * ColumnarToRow (5)
+                           :                                                                                            +- Scan parquet  (4)
+                           +- BroadcastQueryStage (40), Statistics(sizeInBytes=1536.0 KiB, rowCount=9.39E+3)
+                              +- BroadcastExchange (39)
+                                 +- * Filter (38)
+                                    +- * ColumnarToRow (37)
+                                       +- Scan parquet  (36)
++- == Initial Plan ==
+   Execute InsertIntoHadoopFsRelationCommand (83)
+   +- WriteFiles (82)
+      +- HashAggregate (81)
+         +- Exchange (80)
+            +- HashAggregate (79)
+               +- Project (78)
+                  +- BroadcastHashJoin Inner BuildRight (77)
+                     :- Project (74)
+                     :  +- Filter (73)
+                     :     +- HashAggregate (72)
+                     :        +- Exchange (71)
+                     :           +- HashAggregate (70)
+                     :              +- HashAggregate (69)
+                     :                 +- HashAggregate (68)
+                     :                    +- Project (67)
+                     :                       +- Filter (66)
+                     :                          +- Window (65)
+                     :                             +- WindowGroupLimit (64)
+                     :                                +- Sort (63)
+                     :                                   +- Exchange (62)
+                     :                                      +- WindowGroupLimit (61)
+                     :                                         +- Sort (60)
+                     :                                            +- Project (59)
+                     :                                               +- BroadcastHashJoin Inner BuildRight (58)
+                     :                                                  :- Filter (51)
+                     :                                                  :  +- Scan parquet  (50)
+                     :                                                  +- BroadcastExchange (57)
+                     :                                                     +- Filter (56)
+                     :                                                        +- HashAggregate (55)
+                     :                                                           +- Exchange (54)
+                     :                                                              +- HashAggregate (53)
+                     :                                                                 +- Filter (52)
+                     :                                                                    +- Scan parquet  (4)
+                     +- BroadcastExchange (76)
+                        +- Filter (75)
+                           +- Scan parquet  (36)
+
+
+(1) Scan parquet 
+Output [6]: [match_id#0L, tick#1, game_time#2, slot#3, net_worth#12, kills#17]
+Batched: true
+Location: InMemoryFileIndex [s3a://betty/raw/ticks]
+PushedFilters: [IsNotNull(slot), GreaterThanOrEqual(slot,0), LessThanOrEqual(slot,9), IsNotNull(game_time), IsNotNull(match_id)]
+ReadSchema: struct<match_id:bigint,tick:int,game_time:double,slot:tinyint,net_worth:int,kills:smallint>
+
+(2) ColumnarToRow [codegen id : 4]
+Input [6]: [match_id#0L, tick#1, game_time#2, slot#3, net_worth#12, kills#17]
+
+(3) Filter [codegen id : 4]
+Input [6]: [match_id#0L, tick#1, game_time#2, slot#3, net_worth#12, kills#17]
+Condition : ((((isnotnull(slot#3) AND (slot#3 >= 0)) AND (slot#3 <= 9)) AND isnotnull(game_time#2)) AND isnotnull(match_id#0L))
+
+(4) Scan parquet 
+Output [2]: [match_id#219L, game_time#221]
+Batched: true
+Location: InMemoryFileIndex [s3a://betty/raw/ticks]
+PushedFilters: [IsNotNull(match_id)]
+ReadSchema: struct<match_id:bigint,game_time:double>
+
+(5) ColumnarToRow [codegen id : 1]
+Input [2]: [match_id#219L, game_time#221]
+
+(6) Filter [codegen id : 1]
+Input [2]: [match_id#219L, game_time#221]
+Condition : isnotnull(match_id#219L)
+
+(7) HashAggregate [codegen id : 1]
+Input [2]: [match_id#219L, game_time#221]
+Keys [1]: [match_id#219L]
+Functions [1]: [partial_min(game_time#221)]
+Aggregate Attributes [1]: [min#316]
+Results [2]: [match_id#219L, min#317]
+
+(8) Exchange
+Input [2]: [match_id#219L, min#317]
+Arguments: hashpartitioning(match_id#219L, 64), ENSURE_REQUIREMENTS, [plan_id=383]
+
+(9) ShuffleQueryStage
+Output [2]: [match_id#219L, min#317]
+Arguments: 0
+
+(10) AQEShuffleRead
+Input [2]: [match_id#219L, min#317]
+Arguments: coalesced
+
+(11) HashAggregate [codegen id : 3]
+Input [2]: [match_id#219L, min#317]
+Keys [1]: [match_id#219L]
+Functions [1]: [min(game_time#221)]
+Aggregate Attributes [1]: [min(game_time#221)#218]
+Results [2]: [match_id#219L, min(game_time#221)#218 AS first_recorded_time#211]
+
+(12) Filter [codegen id : 3]
+Input [2]: [match_id#219L, first_recorded_time#211]
+Condition : isnotnull(first_recorded_time#211)
+
+(13) BroadcastExchange
+Input [2]: [match_id#219L, first_recorded_time#211]
+Arguments: HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=762]
+
+(14) BroadcastQueryStage
+Output [2]: [match_id#219L, first_recorded_time#211]
+Arguments: 2
+
+(15) BroadcastHashJoin [codegen id : 4]
+Left keys [1]: [match_id#0L]
+Right keys [1]: [match_id#219L]
+Join type: Inner
+Join condition: (((game_time#2 - first_recorded_time#211) >= 1195.0) AND ((game_time#2 - first_recorded_time#211) <= 1200.0))
+
+(16) Project [codegen id : 4]
+Output [6]: [match_id#0L, slot#3, tick#1, game_time#2, net_worth#12, kills#17]
+Input [8]: [match_id#0L, tick#1, game_time#2, slot#3, net_worth#12, kills#17, match_id#219L, first_recorded_time#211]
+
+(17) Sort [codegen id : 4]
+Input [6]: [match_id#0L, slot#3, tick#1, game_time#2, net_worth#12, kills#17]
+Arguments: [match_id#0L ASC NULLS FIRST, slot#3 ASC NULLS FIRST, game_time#2 DESC NULLS LAST, tick#1 DESC NULLS LAST], false, 0
+
+(18) WindowGroupLimit
+Input [6]: [match_id#0L, slot#3, tick#1, game_time#2, net_worth#12, kills#17]
+Arguments: [match_id#0L, slot#3], [game_time#2 DESC NULLS LAST, tick#1 DESC NULLS LAST], row_number(), 1, Partial
+
+(19) Exchange
+Input [6]: [match_id#0L, slot#3, tick#1, game_time#2, net_worth#12, kills#17]
+Arguments: hashpartitioning(match_id#0L, slot#3, 64), ENSURE_REQUIREMENTS, [plan_id=960]
+
+(20) ShuffleQueryStage
+Output [6]: [match_id#0L, slot#3, tick#1, game_time#2, net_worth#12, kills#17]
+Arguments: 3
+
+(21) AQEShuffleRead
+Input [6]: [match_id#0L, slot#3, tick#1, game_time#2, net_worth#12, kills#17]
+Arguments: coalesced
+
+(22) Sort [codegen id : 5]
+Input [6]: [match_id#0L, slot#3, tick#1, game_time#2, net_worth#12, kills#17]
+Arguments: [match_id#0L ASC NULLS FIRST, slot#3 ASC NULLS FIRST, game_time#2 DESC NULLS LAST, tick#1 DESC NULLS LAST], false, 0
+
+(23) WindowGroupLimit
+Input [6]: [match_id#0L, slot#3, tick#1, game_time#2, net_worth#12, kills#17]
+Arguments: [match_id#0L, slot#3], [game_time#2 DESC NULLS LAST, tick#1 DESC NULLS LAST], row_number(), 1, Final
+
+(24) Window
+Input [6]: [match_id#0L, slot#3, tick#1, game_time#2, net_worth#12, kills#17]
+Arguments: [row_number() windowspecdefinition(match_id#0L, slot#3, game_time#2 DESC NULLS LAST, tick#1 DESC NULLS LAST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS row_number#255], [match_id#0L, slot#3], [game_time#2 DESC NULLS LAST, tick#1 DESC NULLS LAST]
+
+(25) Filter [codegen id : 6]
+Input [7]: [match_id#0L, slot#3, tick#1, game_time#2, net_worth#12, kills#17, row_number#255]
+Condition : (row_number#255 = 1)
+
+(26) Project [codegen id : 6]
+Output [4]: [match_id#0L, slot#3, net_worth#12, kills#17]
+Input [7]: [match_id#0L, slot#3, tick#1, game_time#2, net_worth#12, kills#17, row_number#255]
+
+(27) HashAggregate [codegen id : 6]
+Input [4]: [match_id#0L, slot#3, net_worth#12, kills#17]
+Keys [2]: [match_id#0L, slot#3]
+Functions [5]: [partial_count(1), partial_count(net_worth#12), partial_count(kills#17), partial_sum(CASE WHEN (slot#3 < 5) THEN net_worth#12 ELSE -net_worth#12 END), partial_sum(CASE WHEN (slot#3 < 5) THEN kills#17 ELSE -kills#17 END)]
+Aggregate Attributes [5]: [count(1)#272L, count(net_worth#12)#274L, count(kills#17)#275L, sum(CASE WHEN (slot#3 < 5) THEN net_worth#12 ELSE -net_worth#12 END)#276L, sum(CASE WHEN (slot#3 < 5) THEN kills#17 ELSE -kills#17 END)#277L]
+Results [7]: [match_id#0L, slot#3, count#303L, count#305L, count#307L, sum#319L, sum#321L]
+
+(28) HashAggregate [codegen id : 6]
+Input [7]: [match_id#0L, slot#3, count#303L, count#305L, count#307L, sum#319L, sum#321L]
+Keys [2]: [match_id#0L, slot#3]
+Functions [5]: [merge_count(1), merge_count(net_worth#12), merge_count(kills#17), merge_sum(CASE WHEN (slot#3 < 5) THEN net_worth#12 ELSE -net_worth#12 END), merge_sum(CASE WHEN (slot#3 < 5) THEN kills#17 ELSE -kills#17 END)]
+Aggregate Attributes [5]: [count(1)#272L, count(net_worth#12)#274L, count(kills#17)#275L, sum(CASE WHEN (slot#3 < 5) THEN net_worth#12 ELSE -net_worth#12 END)#276L, sum(CASE WHEN (slot#3 < 5) THEN kills#17 ELSE -kills#17 END)#277L]
+Results [7]: [match_id#0L, slot#3, count#303L, count#305L, count#307L, sum#319L, sum#321L]
+
+(29) HashAggregate [codegen id : 6]
+Input [7]: [match_id#0L, slot#3, count#303L, count#305L, count#307L, sum#319L, sum#321L]
+Keys [1]: [match_id#0L]
+Functions [6]: [merge_count(1), merge_count(net_worth#12), merge_count(kills#17), merge_sum(CASE WHEN (slot#3 < 5) THEN net_worth#12 ELSE -net_worth#12 END), merge_sum(CASE WHEN (slot#3 < 5) THEN kills#17 ELSE -kills#17 END), partial_count(distinct slot#3)]
+Aggregate Attributes [6]: [count(1)#272L, count(net_worth#12)#274L, count(kills#17)#275L, sum(CASE WHEN (slot#3 < 5) THEN net_worth#12 ELSE -net_worth#12 END)#276L, sum(CASE WHEN (slot#3 < 5) THEN kills#17 ELSE -kills#17 END)#277L, count(slot#3)#273L]
+Results [7]: [match_id#0L, count#303L, count#305L, count#307L, sum#319L, sum#321L, count#314L]
+
+(30) Exchange
+Input [7]: [match_id#0L, count#303L, count#305L, count#307L, sum#319L, sum#321L, count#314L]
+Arguments: hashpartitioning(match_id#0L, 64), ENSURE_REQUIREMENTS, [plan_id=1106]
+
+(31) ShuffleQueryStage
+Output [7]: [match_id#0L, count#303L, count#305L, count#307L, sum#319L, sum#321L, count#314L]
+Arguments: 4
+
+(32) AQEShuffleRead
+Input [7]: [match_id#0L, count#303L, count#305L, count#307L, sum#319L, sum#321L, count#314L]
+Arguments: coalesced
+
+(33) HashAggregate [codegen id : 7]
+Input [7]: [match_id#0L, count#303L, count#305L, count#307L, sum#319L, sum#321L, count#314L]
+Keys [1]: [match_id#0L]
+Functions [6]: [count(1), count(net_worth#12), count(kills#17), sum(CASE WHEN (slot#3 < 5) THEN net_worth#12 ELSE -net_worth#12 END), sum(CASE WHEN (slot#3 < 5) THEN kills#17 ELSE -kills#17 END), count(distinct slot#3)]
+Aggregate Attributes [6]: [count(1)#272L, count(net_worth#12)#274L, count(kills#17)#275L, sum(CASE WHEN (slot#3 < 5) THEN net_worth#12 ELSE -net_worth#12 END)#276L, sum(CASE WHEN (slot#3 < 5) THEN kills#17 ELSE -kills#17 END)#277L, count(slot#3)#273L]
+Results [7]: [match_id#0L, count(1)#272L AS players#257L, count(slot#3)#273L AS slots#258L, count(net_worth#12)#274L AS wealth_present#259L, count(kills#17)#275L AS kills_present#260L, sum(CASE WHEN (slot#3 < 5) THEN net_worth#12 ELSE -net_worth#12 END)#276L AS net_worth_diff#261L, sum(CASE WHEN (slot#3 < 5) THEN kills#17 ELSE -kills#17 END)#277L AS kills_diff#262L]
+
+(34) Filter [codegen id : 7]
+Input [7]: [match_id#0L, players#257L, slots#258L, wealth_present#259L, kills_present#260L, net_worth_diff#261L, kills_diff#262L]
+Condition : ((isnotnull(net_worth_diff#261L) AND isnotnull(kills_diff#262L)) AND ((((players#257L = 10) AND (slots#258L = 10)) AND ((wealth_present#259L = 10) AND (kills_present#260L = 10))) AND ((net_worth_diff#261L * kills_diff#262L) < 0)))
+
+(35) Project [codegen id : 7]
+Output [2]: [match_id#0L, net_worth_diff#261L]
+Input [7]: [match_id#0L, players#257L, slots#258L, wealth_present#259L, kills_present#260L, net_worth_diff#261L, kills_diff#262L]
+
+(36) Scan parquet 
+Output [2]: [match_id#35L, radiant_win#41]
+Batched: true
+Location: InMemoryFileIndex [s3a://betty/raw/matches.parquet]
+PushedFilters: [IsNotNull(match_id)]
+ReadSchema: struct<match_id:bigint,radiant_win:boolean>
+
+(37) ColumnarToRow [codegen id : 2]
+Input [2]: [match_id#35L, radiant_win#41]
+
+(38) Filter [codegen id : 2]
+Input [2]: [match_id#35L, radiant_win#41]
+Condition : isnotnull(match_id#35L)
+
+(39) BroadcastExchange
+Input [2]: [match_id#35L, radiant_win#41]
+Arguments: HashedRelationBroadcastMode(List(input[0, bigint, false]),false), [plan_id=421]
+
+(40) BroadcastQueryStage
+Output [2]: [match_id#35L, radiant_win#41]
+Arguments: 1
+
+(41) BroadcastHashJoin [codegen id : 7]
+Left keys [1]: [match_id#0L]
+Right keys [1]: [match_id#35L]
+Join type: Inner
+Join condition: None
+
+(42) Project [codegen id : 7]
+Output [1]: [cast((((net_worth_diff#261L > 0) AND radiant_win#41) OR ((net_worth_diff#261L < 0) AND NOT radiant_win#41)) as bigint) AS wealth_wins#278L]
+Input [4]: [match_id#0L, net_worth_diff#261L, match_id#35L, radiant_win#41]
+
+(43) HashAggregate [codegen id : 7]
+Input [1]: [wealth_wins#278L]
+Keys: []
+Functions [3]: [partial_count(1), partial_sum(wealth_wins#278L), partial_avg(wealth_wins#278L)]
+Aggregate Attributes [4]: [count#294L, sum#295L, sum#296, count#297L]
+Results [4]: [count#298L, sum#299L, sum#300, count#301L]
+
+(44) Exchange
+Input [4]: [count#298L, sum#299L, sum#300, count#301L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1201]
+
+(45) ShuffleQueryStage
+Output [4]: [count#298L, sum#299L, sum#300, count#301L]
+Arguments: 5
+
+(46) HashAggregate [codegen id : 8]
+Input [4]: [count#298L, sum#299L, sum#300, count#301L]
+Keys: []
+Functions [3]: [count(1), sum(wealth_wins#278L), avg(wealth_wins#278L)]
+Aggregate Attributes [3]: [count(1)#291L, sum(wealth_wins#278L)#292L, avg(wealth_wins#278L)#293]
+Results [3]: [count(1)#291L AS disagreement_matches#279L, sum(wealth_wins#278L)#292L AS wealth_leader_wins#280L, avg(wealth_wins#278L)#293 AS wealth_leader_win_rate#281]
+
+(47) WriteFiles
+Input [3]: [disagreement_matches#279L, wealth_leader_wins#280L, wealth_leader_win_rate#281]
+
+(48) Execute InsertIntoHadoopFsRelationCommand
+Input: []
+Arguments: s3a://betty/results/phase3-all-20261127-q2-optimized-1/q2, false, Parquet, [path=s3a://betty/results/phase3-all-20261127-q2-optimized-1/q2], ErrorIfExists, [disagreement_matches, wealth_leader_wins, wealth_leader_win_rate]
+
+(49) ResultQueryStage
+Output: []
+Arguments: 6
+
+(50) Scan parquet 
+Output [6]: [match_id#0L, tick#1, game_time#2, slot#3, net_worth#12, kills#17]
+Batched: true
+Location: InMemoryFileIndex [s3a://betty/raw/ticks]
+PushedFilters: [IsNotNull(slot), GreaterThanOrEqual(slot,0), LessThanOrEqual(slot,9), IsNotNull(game_time), IsNotNull(match_id)]
+ReadSchema: struct<match_id:bigint,tick:int,game_time:double,slot:tinyint,net_worth:int,kills:smallint>
+
+(51) Filter
+Input [6]: [match_id#0L, tick#1, game_time#2, slot#3, net_worth#12, kills#17]
+Condition : ((((isnotnull(slot#3) AND (slot#3 >= 0)) AND (slot#3 <= 9)) AND isnotnull(game_time#2)) AND isnotnull(match_id#0L))
+
+(52) Filter
+Input [2]: [match_id#219L, game_time#221]
+Condition : isnotnull(match_id#219L)
+
+(53) HashAggregate
+Input [2]: [match_id#219L, game_time#221]
+Keys [1]: [match_id#219L]
+Functions [1]: [partial_min(game_time#221)]
+Aggregate Attributes [1]: [min#316]
+Results [2]: [match_id#219L, min#317]
+
+(54) Exchange
+Input [2]: [match_id#219L, min#317]
+Arguments: hashpartitioning(match_id#219L, 64), ENSURE_REQUIREMENTS, [plan_id=279]
+
+(55) HashAggregate
+Input [2]: [match_id#219L, min#317]
+Keys [1]: [match_id#219L]
+Functions [1]: [min(game_time#221)]
+Aggregate Attributes [1]: [min(game_time#221)#218]
+Results [2]: [match_id#219L, min(game_time#221)#218 AS first_recorded_time#211]
+
+(56) Filter
+Input [2]: [match_id#219L, first_recorded_time#211]
+Condition : isnotnull(first_recorded_time#211)
+
+(57) BroadcastExchange
+Input [2]: [match_id#219L, first_recorded_time#211]
+Arguments: HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=283]
+
+(58) BroadcastHashJoin
+Left keys [1]: [match_id#0L]
+Right keys [1]: [match_id#219L]
+Join type: Inner
+Join condition: (((game_time#2 - first_recorded_time#211) >= 1195.0) AND ((game_time#2 - first_recorded_time#211) <= 1200.0))
+
+(59) Project
+Output [6]: [match_id#0L, slot#3, tick#1, game_time#2, net_worth#12, kills#17]
+Input [8]: [match_id#0L, tick#1, game_time#2, slot#3, net_worth#12, kills#17, match_id#219L, first_recorded_time#211]
+
+(60) Sort
+Input [6]: [match_id#0L, slot#3, tick#1, game_time#2, net_worth#12, kills#17]
+Arguments: [match_id#0L ASC NULLS FIRST, slot#3 ASC NULLS FIRST, game_time#2 DESC NULLS LAST, tick#1 DESC NULLS LAST], false, 0
+
+(61) WindowGroupLimit
+Input [6]: [match_id#0L, slot#3, tick#1, game_time#2, net_worth#12, kills#17]
+Arguments: [match_id#0L, slot#3], [game_time#2 DESC NULLS LAST, tick#1 DESC NULLS LAST], row_number(), 1, Partial
+
+(62) Exchange
+Input [6]: [match_id#0L, slot#3, tick#1, game_time#2, net_worth#12, kills#17]
+Arguments: hashpartitioning(match_id#0L, slot#3, 64), ENSURE_REQUIREMENTS, [plan_id=290]
+
+(63) Sort
+Input [6]: [match_id#0L, slot#3, tick#1, game_time#2, net_worth#12, kills#17]
+Arguments: [match_id#0L ASC NULLS FIRST, slot#3 ASC NULLS FIRST, game_time#2 DESC NULLS LAST, tick#1 DESC NULLS LAST], false, 0
+
+(64) WindowGroupLimit
+Input [6]: [match_id#0L, slot#3, tick#1, game_time#2, net_worth#12, kills#17]
+Arguments: [match_id#0L, slot#3], [game_time#2 DESC NULLS LAST, tick#1 DESC NULLS LAST], row_number(), 1, Final
+
+(65) Window
+Input [6]: [match_id#0L, slot#3, tick#1, game_time#2, net_worth#12, kills#17]
+Arguments: [row_number() windowspecdefinition(match_id#0L, slot#3, game_time#2 DESC NULLS LAST, tick#1 DESC NULLS LAST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS row_number#255], [match_id#0L, slot#3], [game_time#2 DESC NULLS LAST, tick#1 DESC NULLS LAST]
+
+(66) Filter
+Input [7]: [match_id#0L, slot#3, tick#1, game_time#2, net_worth#12, kills#17, row_number#255]
+Condition : (row_number#255 = 1)
+
+(67) Project
+Output [4]: [match_id#0L, slot#3, net_worth#12, kills#17]
+Input [7]: [match_id#0L, slot#3, tick#1, game_time#2, net_worth#12, kills#17, row_number#255]
+
+(68) HashAggregate
+Input [4]: [match_id#0L, slot#3, net_worth#12, kills#17]
+Keys [2]: [match_id#0L, slot#3]
+Functions [5]: [partial_count(1), partial_count(net_worth#12), partial_count(kills#17), partial_sum(CASE WHEN (slot#3 < 5) THEN net_worth#12 ELSE -net_worth#12 END), partial_sum(CASE WHEN (slot#3 < 5) THEN kills#17 ELSE -kills#17 END)]
+Aggregate Attributes [5]: [count(1)#272L, count(net_worth#12)#274L, count(kills#17)#275L, sum(CASE WHEN (slot#3 < 5) THEN net_worth#12 ELSE -net_worth#12 END)#276L, sum(CASE WHEN (slot#3 < 5) THEN kills#17 ELSE -kills#17 END)#277L]
+Results [7]: [match_id#0L, slot#3, count#303L, count#305L, count#307L, sum#319L, sum#321L]
+
+(69) HashAggregate
+Input [7]: [match_id#0L, slot#3, count#303L, count#305L, count#307L, sum#319L, sum#321L]
+Keys [2]: [match_id#0L, slot#3]
+Functions [5]: [merge_count(1), merge_count(net_worth#12), merge_count(kills#17), merge_sum(CASE WHEN (slot#3 < 5) THEN net_worth#12 ELSE -net_worth#12 END), merge_sum(CASE WHEN (slot#3 < 5) THEN kills#17 ELSE -kills#17 END)]
+Aggregate Attributes [5]: [count(1)#272L, count(net_worth#12)#274L, count(kills#17)#275L, sum(CASE WHEN (slot#3 < 5) THEN net_worth#12 ELSE -net_worth#12 END)#276L, sum(CASE WHEN (slot#3 < 5) THEN kills#17 ELSE -kills#17 END)#277L]
+Results [7]: [match_id#0L, slot#3, count#303L, count#305L, count#307L, sum#319L, sum#321L]
+
+(70) HashAggregate
+Input [7]: [match_id#0L, slot#3, count#303L, count#305L, count#307L, sum#319L, sum#321L]
+Keys [1]: [match_id#0L]
+Functions [6]: [merge_count(1), merge_count(net_worth#12), merge_count(kills#17), merge_sum(CASE WHEN (slot#3 < 5) THEN net_worth#12 ELSE -net_worth#12 END), merge_sum(CASE WHEN (slot#3 < 5) THEN kills#17 ELSE -kills#17 END), partial_count(distinct slot#3)]
+Aggregate Attributes [6]: [count(1)#272L, count(net_worth#12)#274L, count(kills#17)#275L, sum(CASE WHEN (slot#3 < 5) THEN net_worth#12 ELSE -net_worth#12 END)#276L, sum(CASE WHEN (slot#3 < 5) THEN kills#17 ELSE -kills#17 END)#277L, count(slot#3)#273L]
+Results [7]: [match_id#0L, count#303L, count#305L, count#307L, sum#319L, sum#321L, count#314L]
+
+(71) Exchange
+Input [7]: [match_id#0L, count#303L, count#305L, count#307L, sum#319L, sum#321L, count#314L]
+Arguments: hashpartitioning(match_id#0L, 64), ENSURE_REQUIREMENTS, [plan_id=300]
+
+(72) HashAggregate
+Input [7]: [match_id#0L, count#303L, count#305L, count#307L, sum#319L, sum#321L, count#314L]
+Keys [1]: [match_id#0L]
+Functions [6]: [count(1), count(net_worth#12), count(kills#17), sum(CASE WHEN (slot#3 < 5) THEN net_worth#12 ELSE -net_worth#12 END), sum(CASE WHEN (slot#3 < 5) THEN kills#17 ELSE -kills#17 END), count(distinct slot#3)]
+Aggregate Attributes [6]: [count(1)#272L, count(net_worth#12)#274L, count(kills#17)#275L, sum(CASE WHEN (slot#3 < 5) THEN net_worth#12 ELSE -net_worth#12 END)#276L, sum(CASE WHEN (slot#3 < 5) THEN kills#17 ELSE -kills#17 END)#277L, count(slot#3)#273L]
+Results [7]: [match_id#0L, count(1)#272L AS players#257L, count(slot#3)#273L AS slots#258L, count(net_worth#12)#274L AS wealth_present#259L, count(kills#17)#275L AS kills_present#260L, sum(CASE WHEN (slot#3 < 5) THEN net_worth#12 ELSE -net_worth#12 END)#276L AS net_worth_diff#261L, sum(CASE WHEN (slot#3 < 5) THEN kills#17 ELSE -kills#17 END)#277L AS kills_diff#262L]
+
+(73) Filter
+Input [7]: [match_id#0L, players#257L, slots#258L, wealth_present#259L, kills_present#260L, net_worth_diff#261L, kills_diff#262L]
+Condition : ((isnotnull(net_worth_diff#261L) AND isnotnull(kills_diff#262L)) AND ((((players#257L = 10) AND (slots#258L = 10)) AND ((wealth_present#259L = 10) AND (kills_present#260L = 10))) AND ((net_worth_diff#261L * kills_diff#262L) < 0)))
+
+(74) Project
+Output [2]: [match_id#0L, net_worth_diff#261L]
+Input [7]: [match_id#0L, players#257L, slots#258L, wealth_present#259L, kills_present#260L, net_worth_diff#261L, kills_diff#262L]
+
+(75) Filter
+Input [2]: [match_id#35L, radiant_win#41]
+Condition : isnotnull(match_id#35L)
+
+(76) BroadcastExchange
+Input [2]: [match_id#35L, radiant_win#41]
+Arguments: HashedRelationBroadcastMode(List(input[0, bigint, false]),false), [plan_id=305]
+
+(77) BroadcastHashJoin
+Left keys [1]: [match_id#0L]
+Right keys [1]: [match_id#35L]
+Join type: Inner
+Join condition: None
+
+(78) Project
+Output [1]: [cast((((net_worth_diff#261L > 0) AND radiant_win#41) OR ((net_worth_diff#261L < 0) AND NOT radiant_win#41)) as bigint) AS wealth_wins#278L]
+Input [4]: [match_id#0L, net_worth_diff#261L, match_id#35L, radiant_win#41]
+
+(79) HashAggregate
+Input [1]: [wealth_wins#278L]
+Keys: []
+Functions [3]: [partial_count(1), partial_sum(wealth_wins#278L), partial_avg(wealth_wins#278L)]
+Aggregate Attributes [4]: [count#294L, sum#295L, sum#296, count#297L]
+Results [4]: [count#298L, sum#299L, sum#300, count#301L]
+
+(80) Exchange
+Input [4]: [count#298L, sum#299L, sum#300, count#301L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=310]
+
+(81) HashAggregate
+Input [4]: [count#298L, sum#299L, sum#300, count#301L]
+Keys: []
+Functions [3]: [count(1), sum(wealth_wins#278L), avg(wealth_wins#278L)]
+Aggregate Attributes [3]: [count(1)#291L, sum(wealth_wins#278L)#292L, avg(wealth_wins#278L)#293]
+Results [3]: [count(1)#291L AS disagreement_matches#279L, sum(wealth_wins#278L)#292L AS wealth_leader_wins#280L, avg(wealth_wins#278L)#293 AS wealth_leader_win_rate#281]
+
+(82) WriteFiles
+Input [3]: [disagreement_matches#279L, wealth_leader_wins#280L, wealth_leader_win_rate#281]
+
+(83) Execute InsertIntoHadoopFsRelationCommand
+Input: []
+Arguments: s3a://betty/results/phase3-all-20261127-q2-optimized-1/q2, false, Parquet, [path=s3a://betty/results/phase3-all-20261127-q2-optimized-1/q2], ErrorIfExists, [disagreement_matches, wealth_leader_wins, wealth_leader_win_rate]
+
+(84) AdaptiveSparkPlan
+Output: []
+Arguments: isFinalPlan=true
+

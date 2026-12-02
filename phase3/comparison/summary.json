@@ -1,0 +1,50 @@
+{
+  "q1": {
+    "baseline": {
+      "seconds": 63.57075848799968,
+      "disk_spill_bytes": 0,
+      "shuffle_write_bytes": 2258018878
+    },
+    "optimized": {
+      "seconds": 36.38216572499982,
+      "disk_spill_bytes": 0,
+      "shuffle_write_bytes": 3721347
+    }
+  },
+  "q2": {
+    "baseline": {
+      "seconds": 58.026085775999945,
+      "disk_spill_bytes": 0,
+      "shuffle_write_bytes": 2258002197
+    },
+    "optimized": {
+      "seconds": 33.07367434800017,
+      "disk_spill_bytes": 0,
+      "shuffle_write_bytes": 3784975
+    }
+  },
+  "q3": {
+    "baseline": {
+      "seconds": 286.0896438809998,
+      "disk_spill_bytes": 13165987740,
+      "shuffle_write_bytes": 9633041839
+    },
+    "optimized": {
+      "seconds": 142.02607448099997,
+      "disk_spill_bytes": 1733240222,
+      "shuffle_write_bytes": 1871119894
+    }
+  },
+  "q4": {
+    "baseline": {
+      "seconds": 114.10877688599999,
+      "disk_spill_bytes": 592841540,
+      "shuffle_write_bytes": 4671675356
+    },
+    "optimized": {
+      "seconds": 69.46109273999991,
+      "disk_spill_bytes": 0,
+      "shuffle_write_bytes": 10777179
+    }
+  }
+}

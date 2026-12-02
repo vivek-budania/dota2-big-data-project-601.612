@@ -1,0 +1,49 @@
+{
+  "run": "phase3-all-20261127-q1-optimized-1",
+  "question": "q1",
+  "source": "s3a://betty/raw",
+  "output": "s3a://betty/results/phase3-all-20261127-q1-optimized-1/q1",
+  "application_id": "app-20261128034113-0003",
+  "spark_version": "4.0.1",
+  "master": "spark://spark-master:7077",
+  "aqe": "true",
+  "shuffle_partitions": "64",
+  "match_partitions": 0,
+  "broadcast_bounds": true,
+  "driver_memory": "768m",
+  "executor_memory": "1g",
+  "executor_cores": "2",
+  "started_utc": "2026-11-28T03:41:15.285842+00:00",
+  "seconds": 31.489408263999962,
+  "wall_clock_seconds": 31.488741159439087,
+  "clock_difference_seconds": -0.0006671045608754866,
+  "clock_check_passed": true,
+  "result_checks_passed": true,
+  "result_rows": 4,
+  "result": [
+    {
+      "deficit": "1-999",
+      "matches": 1174,
+      "comebacks": 551,
+      "comeback_rate": 0.469335604770017
+    },
+    {
+      "deficit": "1000-2999",
+      "matches": 2254,
+      "comebacks": 899,
+      "comeback_rate": 0.39884649511978704
+    },
+    {
+      "deficit": "3000-4999",
+      "matches": 1849,
+      "comebacks": 558,
+      "comeback_rate": 0.3017847485127096
+    },
+    {
+      "deficit": "5000+",
+      "matches": 3939,
+      "comebacks": 445,
+      "comeback_rate": 0.11297283574511298
+    }
+  ]
+}

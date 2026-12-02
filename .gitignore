@@ -1,0 +1,14 @@
+.venv/
+.env
+.cache/
+data/
+minio-data/
+artifacts/
+__pycache__/
+*.pyc
+.DS_Store
+spark-warehouse/
+metastore_db/
+derby.log
+docker-runtime/
+evidence/

@@ -1,0 +1,1025 @@
+{
+  "run": "phase3-all-20261127-q4-baseline-1",
+  "question": "q4",
+  "source": "s3a://betty/raw",
+  "output": "s3a://betty/results/phase3-all-20261127-q4-baseline-1/q4",
+  "application_id": "app-20261128034317-0006",
+  "spark_version": "4.0.1",
+  "master": "spark://spark-master:7077",
+  "aqe": "true",
+  "shuffle_partitions": "64",
+  "match_partitions": 0,
+  "broadcast_bounds": false,
+  "driver_memory": "768m",
+  "executor_memory": "1g",
+  "executor_cores": "2",
+  "started_utc": "2026-11-28T03:43:19.588494+00:00",
+  "seconds": 111.5911856749999,
+  "wall_clock_seconds": 111.59032726287842,
+  "clock_difference_seconds": -0.0008584121214880724,
+  "clock_check_passed": true,
+  "result_checks_passed": true,
+  "result_rows": 125,
+  "result": [
+    {
+      "hero": "Luna",
+      "appearances": 1474,
+      "rank_improvement_sum": 1635,
+      "mean_rank_improvement": 1.1092265943012212,
+      "mean_rank25": 3.7333785617367705,
+      "mean_rank75": 2.6241519674355493
+    },
+    {
+      "hero": "Furion",
+      "appearances": 1429,
+      "rank_improvement_sum": 1376,
+      "mean_rank_improvement": 0.9629111266620014,
+      "mean_rank25": 4.99370188943317,
+      "mean_rank75": 4.0307907627711685
+    },
+    {
+      "hero": "Sven",
+      "appearances": 955,
+      "rank_improvement_sum": 906,
+      "mean_rank_improvement": 0.9486910994764398,
+      "mean_rank25": 3.4712041884816753,
+      "mean_rank75": 2.5225130890052356
+    },
+    {
+      "hero": "Broodmother",
+      "appearances": 219,
+      "rank_improvement_sum": 185,
+      "mean_rank_improvement": 0.8447488584474886,
+      "mean_rank25": 3.5753424657534247,
+      "mean_rank75": 2.730593607305936
+    },
+    {
+      "hero": "Tinker",
+      "appearances": 486,
+      "rank_improvement_sum": 382,
+      "mean_rank_improvement": 0.7860082304526749,
+      "mean_rank25": 4.594650205761317,
+      "mean_rank75": 3.808641975308642
+    },
+    {
+      "hero": "AntiMage",
+      "appearances": 432,
+      "rank_improvement_sum": 313,
+      "mean_rank_improvement": 0.7245370370370371,
+      "mean_rank25": 3.7083333333333335,
+      "mean_rank75": 2.9837962962962963
+    },
+    {
+      "hero": "Juggernaut",
+      "appearances": 671,
+      "rank_improvement_sum": 420,
+      "mean_rank_improvement": 0.6259314456035767,
+      "mean_rank25": 3.3099850968703426,
+      "mean_rank75": 2.684053651266766
+    },
+    {
+      "hero": "Naga_Siren",
+      "appearances": 138,
+      "rank_improvement_sum": 80,
+      "mean_rank_improvement": 0.5797101449275363,
+      "mean_rank25": 5.942028985507246,
+      "mean_rank75": 5.36231884057971
+    },
+    {
+      "hero": "Morphling",
+      "appearances": 1222,
+      "rank_improvement_sum": 682,
+      "mean_rank_improvement": 0.55810147299509,
+      "mean_rank25": 3.555646481178396,
+      "mean_rank75": 2.997545008183306
+    },
+    {
+      "hero": "TemplarAssassin",
+      "appearances": 1680,
+      "rank_improvement_sum": 927,
+      "mean_rank_improvement": 0.5517857142857143,
+      "mean_rank25": 2.9761904761904763,
+      "mean_rank75": 2.424404761904762
+    },
+    {
+      "hero": "Lycan",
+      "appearances": 241,
+      "rank_improvement_sum": 132,
+      "mean_rank_improvement": 0.5477178423236515,
+      "mean_rank25": 3.908713692946058,
+      "mean_rank75": 3.3609958506224067
+    },
+    {
+      "hero": "Spectre",
+      "appearances": 262,
+      "rank_improvement_sum": 135,
+      "mean_rank_improvement": 0.5152671755725191,
+      "mean_rank25": 4.244274809160306,
+      "mean_rank75": 3.7290076335877864
+    },
+    {
+      "hero": "TrollWarlord",
+      "appearances": 467,
+      "rank_improvement_sum": 238,
+      "mean_rank_improvement": 0.5096359743040685,
+      "mean_rank25": 3.7580299785867237,
+      "mean_rank75": 3.2483940042826553
+    },
+    {
+      "hero": "Terrorblade",
+      "appearances": 910,
+      "rank_improvement_sum": 459,
+      "mean_rank_improvement": 0.5043956043956044,
+      "mean_rank25": 3.5934065934065935,
+      "mean_rank75": 3.089010989010989
+    },
+    {
+      "hero": "BountyHunter",
+      "appearances": 270,
+      "rank_improvement_sum": 134,
+      "mean_rank_improvement": 0.4962962962962963,
+      "mean_rank25": 7.155555555555556,
+      "mean_rank75": 6.659259259259259
+    },
+    {
+      "hero": "Ursa",
+      "appearances": 1070,
+      "rank_improvement_sum": 487,
+      "mean_rank_improvement": 0.45514018691588787,
+      "mean_rank25": 3.304672897196262,
+      "mean_rank75": 2.849532710280374
+    },
+    {
+      "hero": "Medusa",
+      "appearances": 844,
+      "rank_improvement_sum": 382,
+      "mean_rank_improvement": 0.45260663507109006,
+      "mean_rank25": 3.2334123222748814,
+      "mean_rank75": 2.7808056872037916
+    },
+    {
+      "hero": "PhantomLancer",
+      "appearances": 285,
+      "rank_improvement_sum": 125,
+      "mean_rank_improvement": 0.43859649122807015,
+      "mean_rank25": 3.8175438596491227,
+      "mean_rank75": 3.3789473684210525
+    },
+    {
+      "hero": "Snapfire",
+      "appearances": 992,
+      "rank_improvement_sum": 408,
+      "mean_rank_improvement": 0.4112903225806452,
+      "mean_rank25": 8.006048387096774,
+      "mean_rank75": 7.594758064516129
+    },
+    {
+      "hero": "Chen",
+      "appearances": 105,
+      "rank_improvement_sum": 42,
+      "mean_rank_improvement": 0.4,
+      "mean_rank25": 7.9714285714285715,
+      "mean_rank75": 7.571428571428571
+    },
+    {
+      "hero": "Life_Stealer",
+      "appearances": 778,
+      "rank_improvement_sum": 310,
+      "mean_rank_improvement": 0.39845758354755784,
+      "mean_rank25": 3.847043701799486,
+      "mean_rank75": 3.448586118251928
+    },
+    {
+      "hero": "FacelessVoid",
+      "appearances": 380,
+      "rank_improvement_sum": 143,
+      "mean_rank_improvement": 0.3763157894736842,
+      "mean_rank25": 4.281578947368421,
+      "mean_rank75": 3.905263157894737
+    },
+    {
+      "hero": "Weaver",
+      "appearances": 667,
+      "rank_improvement_sum": 226,
+      "mean_rank_improvement": 0.33883058470764615,
+      "mean_rank25": 6.638680659670165,
+      "mean_rank75": 6.299850074962519
+    },
+    {
+      "hero": "PhantomAssassin",
+      "appearances": 608,
+      "rank_improvement_sum": 206,
+      "mean_rank_improvement": 0.33881578947368424,
+      "mean_rank25": 3.5213815789473686,
+      "mean_rank75": 3.182565789473684
+    },
+    {
+      "hero": "Muerta",
+      "appearances": 748,
+      "rank_improvement_sum": 252,
+      "mean_rank_improvement": 0.33689839572192515,
+      "mean_rank25": 6.435828877005347,
+      "mean_rank75": 6.098930481283422
+    },
+    {
+      "hero": "Brewmaster",
+      "appearances": 129,
+      "rank_improvement_sum": 40,
+      "mean_rank_improvement": 0.31007751937984496,
+      "mean_rank25": 4.728682170542636,
+      "mean_rank75": 4.4186046511627906
+    },
+    {
+      "hero": "Gyrocopter",
+      "appearances": 1346,
+      "rank_improvement_sum": 410,
+      "mean_rank_improvement": 0.30460624071322434,
+      "mean_rank25": 3.487369985141159,
+      "mean_rank75": 3.1827637444279344
+    },
+    {
+      "hero": "Slark",
+      "appearances": 466,
+      "rank_improvement_sum": 141,
+      "mean_rank_improvement": 0.30257510729613735,
+      "mean_rank25": 5.381974248927039,
+      "mean_rank75": 5.079399141630901
+    },
+    {
+      "hero": "Rubick",
+      "appearances": 2842,
+      "rank_improvement_sum": 838,
+      "mean_rank_improvement": 0.294862772695285,
+      "mean_rank25": 7.7533427163969035,
+      "mean_rank75": 7.458479943701619
+    },
+    {
+      "hero": "ArcWarden",
+      "appearances": 114,
+      "rank_improvement_sum": 29,
+      "mean_rank_improvement": 0.2543859649122807,
+      "mean_rank25": 3.2280701754385963,
+      "mean_rank75": 2.973684210526316
+    },
+    {
+      "hero": "Beastmaster",
+      "appearances": 968,
+      "rank_improvement_sum": 239,
+      "mean_rank_improvement": 0.246900826446281,
+      "mean_rank25": 3.6580578512396693,
+      "mean_rank75": 3.4111570247933884
+    },
+    {
+      "hero": "Hoodwink",
+      "appearances": 793,
+      "rank_improvement_sum": 179,
+      "mean_rank_improvement": 0.2257250945775536,
+      "mean_rank25": 8.01639344262295,
+      "mean_rank75": 7.790668348045397
+    },
+    {
+      "hero": "Nevermore",
+      "appearances": 2659,
+      "rank_improvement_sum": 591,
+      "mean_rank_improvement": 0.22226400902594962,
+      "mean_rank25": 3.2083490033847313,
+      "mean_rank75": 2.9860849943587815
+    },
+    {
+      "hero": "Pugna",
+      "appearances": 357,
+      "rank_improvement_sum": 79,
+      "mean_rank_improvement": 0.22128851540616246,
+      "mean_rank25": 7.792717086834734,
+      "mean_rank75": 7.571428571428571
+    },
+    {
+      "hero": "Phoenix",
+      "appearances": 702,
+      "rank_improvement_sum": 150,
+      "mean_rank_improvement": 0.21367521367521367,
+      "mean_rank25": 6.605413105413105,
+      "mean_rank75": 6.3917378917378915
+    },
+    {
+      "hero": "Shadow_Demon",
+      "appearances": 504,
+      "rank_improvement_sum": 107,
+      "mean_rank_improvement": 0.2123015873015873,
+      "mean_rank25": 8.343253968253968,
+      "mean_rank75": 8.130952380952381
+    },
+    {
+      "hero": "Techies",
+      "appearances": 364,
+      "rank_improvement_sum": 77,
+      "mean_rank_improvement": 0.21153846153846154,
+      "mean_rank25": 7.906593406593407,
+      "mean_rank75": 7.695054945054945
+    },
+    {
+      "hero": "Bloodseeker",
+      "appearances": 153,
+      "rank_improvement_sum": 30,
+      "mean_rank_improvement": 0.19607843137254902,
+      "mean_rank25": 3.7058823529411766,
+      "mean_rank75": 3.5098039215686274
+    },
+    {
+      "hero": "Warlock",
+      "appearances": 846,
+      "rank_improvement_sum": 156,
+      "mean_rank_improvement": 0.18439716312056736,
+      "mean_rank25": 8.53191489361702,
+      "mean_rank75": 8.347517730496454
+    },
+    {
+      "hero": "SkeletonKing",
+      "appearances": 577,
+      "rank_improvement_sum": 104,
+      "mean_rank_improvement": 0.18024263431542462,
+      "mean_rank25": 3.8232235701906414,
+      "mean_rank75": 3.6429809358752165
+    },
+    {
+      "hero": "Batrider",
+      "appearances": 313,
+      "rank_improvement_sum": 54,
+      "mean_rank_improvement": 0.17252396166134185,
+      "mean_rank25": 6.31629392971246,
+      "mean_rank75": 6.143769968051118
+    },
+    {
+      "hero": "KeeperOfTheLight",
+      "appearances": 244,
+      "rank_improvement_sum": 39,
+      "mean_rank_improvement": 0.1598360655737705,
+      "mean_rank25": 6.25,
+      "mean_rank75": 6.090163934426229
+    },
+    {
+      "hero": "Necrolyte",
+      "appearances": 562,
+      "rank_improvement_sum": 79,
+      "mean_rank_improvement": 0.14056939501779359,
+      "mean_rank25": 3.4306049822064058,
+      "mean_rank75": 3.290035587188612
+    },
+    {
+      "hero": "Razor",
+      "appearances": 529,
+      "rank_improvement_sum": 74,
+      "mean_rank_improvement": 0.13988657844990549,
+      "mean_rank25": 3.340264650283554,
+      "mean_rank75": 3.2003780718336485
+    },
+    {
+      "hero": "Leshrac",
+      "appearances": 704,
+      "rank_improvement_sum": 88,
+      "mean_rank_improvement": 0.125,
+      "mean_rank25": 3.9957386363636362,
+      "mean_rank75": 3.8707386363636362
+    },
+    {
+      "hero": "Meepo",
+      "appearances": 122,
+      "rank_improvement_sum": 14,
+      "mean_rank_improvement": 0.11475409836065574,
+      "mean_rank25": 3.4344262295081966,
+      "mean_rank75": 3.319672131147541
+    },
+    {
+      "hero": "Lina",
+      "appearances": 1318,
+      "rank_improvement_sum": 143,
+      "mean_rank_improvement": 0.10849772382397573,
+      "mean_rank25": 3.139605462822458,
+      "mean_rank75": 3.0311077389984824
+    },
+    {
+      "hero": "Clinkz",
+      "appearances": 120,
+      "rank_improvement_sum": 13,
+      "mean_rank_improvement": 0.10833333333333334,
+      "mean_rank25": 4.35,
+      "mean_rank75": 4.241666666666666
+    },
+    {
+      "hero": "Marci",
+      "appearances": 923,
+      "rank_improvement_sum": 86,
+      "mean_rank_improvement": 0.09317443120260022,
+      "mean_rank25": 6.291440953412784,
+      "mean_rank75": 6.198266522210184
+    },
+    {
+      "hero": "Puck",
+      "appearances": 956,
+      "rank_improvement_sum": 59,
+      "mean_rank_improvement": 0.06171548117154812,
+      "mean_rank25": 3.8786610878661087,
+      "mean_rank75": 3.816945606694561
+    },
+    {
+      "hero": "Windrunner",
+      "appearances": 1248,
+      "rank_improvement_sum": 50,
+      "mean_rank_improvement": 0.04006410256410257,
+      "mean_rank25": 6.035256410256411,
+      "mean_rank75": 5.9951923076923075
+    },
+    {
+      "hero": "Enchantress",
+      "appearances": 219,
+      "rank_improvement_sum": 5,
+      "mean_rank_improvement": 0.0228310502283105,
+      "mean_rank25": 8.337899543378995,
+      "mean_rank75": 8.315068493150685
+    },
+    {
+      "hero": "Abaddon",
+      "appearances": 743,
+      "rank_improvement_sum": 16,
+      "mean_rank_improvement": 0.021534320323014805,
+      "mean_rank25": 5.157469717362046,
+      "mean_rank75": 5.135935397039031
+    },
+    {
+      "hero": "Nyx_Assassin",
+      "appearances": 382,
+      "rank_improvement_sum": 7,
+      "mean_rank_improvement": 0.01832460732984293,
+      "mean_rank25": 7.5837696335078535,
+      "mean_rank75": 7.56544502617801
+    },
+    {
+      "hero": "Tiny",
+      "appearances": 1056,
+      "rank_improvement_sum": 15,
+      "mean_rank_improvement": 0.014204545454545454,
+      "mean_rank25": 4.598484848484849,
+      "mean_rank75": 4.584280303030303
+    },
+    {
+      "hero": "DragonKnight",
+      "appearances": 1204,
+      "rank_improvement_sum": 14,
+      "mean_rank_improvement": 0.011627906976744186,
+      "mean_rank25": 3.249169435215947,
+      "mean_rank75": 3.237541528239203
+    },
+    {
+      "hero": "WitchDoctor",
+      "appearances": 446,
+      "rank_improvement_sum": 5,
+      "mean_rank_improvement": 0.011210762331838564,
+      "mean_rank25": 8.405829596412556,
+      "mean_rank75": 8.394618834080717
+    },
+    {
+      "hero": "Ringmaster",
+      "appearances": 660,
+      "rank_improvement_sum": 6,
+      "mean_rank_improvement": 0.00909090909090909,
+      "mean_rank25": 8.32121212121212,
+      "mean_rank75": 8.312121212121212
+    },
+    {
+      "hero": "ShadowShaman",
+      "appearances": 1288,
+      "rank_improvement_sum": 7,
+      "mean_rank_improvement": 0.005434782608695652,
+      "mean_rank25": 8.522515527950311,
+      "mean_rank75": 8.517080745341614
+    },
+    {
+      "hero": "DarkWillow",
+      "appearances": 1017,
+      "rank_improvement_sum": 5,
+      "mean_rank_improvement": 0.004916420845624385,
+      "mean_rank25": 8.085545722713864,
+      "mean_rank75": 8.08062930186824
+    },
+    {
+      "hero": "Ogre_Magi",
+      "appearances": 2950,
+      "rank_improvement_sum": 9,
+      "mean_rank_improvement": 0.0030508474576271187,
+      "mean_rank25": 8.59864406779661,
+      "mean_rank75": 8.595593220338984
+    },
+    {
+      "hero": "Rattletrap",
+      "appearances": 676,
+      "rank_improvement_sum": -6,
+      "mean_rank_improvement": -0.008875739644970414,
+      "mean_rank25": 8.378698224852071,
+      "mean_rank75": 8.387573964497042
+    },
+    {
+      "hero": "DoomBringer",
+      "appearances": 868,
+      "rank_improvement_sum": -8,
+      "mean_rank_improvement": -0.009216589861751152,
+      "mean_rank25": 3.793778801843318,
+      "mean_rank75": 3.802995391705069
+    },
+    {
+      "hero": "Zuus",
+      "appearances": 956,
+      "rank_improvement_sum": -13,
+      "mean_rank_improvement": -0.013598326359832637,
+      "mean_rank25": 6.634937238493724,
+      "mean_rank75": 6.648535564853557
+    },
+    {
+      "hero": "DrowRanger",
+      "appearances": 486,
+      "rank_improvement_sum": -25,
+      "mean_rank_improvement": -0.051440329218107,
+      "mean_rank25": 3.314814814814815,
+      "mean_rank75": 3.366255144032922
+    },
+    {
+      "hero": "Venomancer",
+      "appearances": 305,
+      "rank_improvement_sum": -19,
+      "mean_rank_improvement": -0.06229508196721312,
+      "mean_rank25": 6.242622950819672,
+      "mean_rank75": 6.304918032786885
+    },
+    {
+      "hero": "Sniper",
+      "appearances": 744,
+      "rank_improvement_sum": -47,
+      "mean_rank_improvement": -0.06317204301075269,
+      "mean_rank25": 3.547043010752688,
+      "mean_rank75": 3.610215053763441
+    },
+    {
+      "hero": "Lion",
+      "appearances": 1754,
+      "rank_improvement_sum": -141,
+      "mean_rank_improvement": -0.08038768529076397,
+      "mean_rank25": 8.491448118586089,
+      "mean_rank75": 8.571835803876853
+    },
+    {
+      "hero": "Jakiro",
+      "appearances": 1297,
+      "rank_improvement_sum": -105,
+      "mean_rank_improvement": -0.08095605242868158,
+      "mean_rank25": 8.407864302235929,
+      "mean_rank75": 8.488820354664611
+    },
+    {
+      "hero": "Kez",
+      "appearances": 323,
+      "rank_improvement_sum": -28,
+      "mean_rank_improvement": -0.08668730650154799,
+      "mean_rank25": 3.3405572755417956,
+      "mean_rank75": 3.4272445820433437
+    },
+    {
+      "hero": "Silencer",
+      "appearances": 1000,
+      "rank_improvement_sum": -90,
+      "mean_rank_improvement": -0.09,
+      "mean_rank25": 8.387,
+      "mean_rank75": 8.477
+    },
+    {
+      "hero": "Lich",
+      "appearances": 709,
+      "rank_improvement_sum": -70,
+      "mean_rank_improvement": -0.09873060648801128,
+      "mean_rank25": 8.726375176304655,
+      "mean_rank75": 8.825105782792665
+    },
+    {
+      "hero": "Skywrath_Mage",
+      "appearances": 674,
+      "rank_improvement_sum": -73,
+      "mean_rank_improvement": -0.1083086053412463,
+      "mean_rank25": 7.824925816023739,
+      "mean_rank75": 7.933234421364985
+    },
+    {
+      "hero": "ChaosKnight",
+      "appearances": 499,
+      "rank_improvement_sum": -56,
+      "mean_rank_improvement": -0.11222444889779559,
+      "mean_rank25": 3.7254509018036073,
+      "mean_rank75": 3.837675350701403
+    },
+    {
+      "hero": "Winter_Wyvern",
+      "appearances": 268,
+      "rank_improvement_sum": -32,
+      "mean_rank_improvement": -0.11940298507462686,
+      "mean_rank25": 7.641791044776119,
+      "mean_rank75": 7.7611940298507465
+    },
+    {
+      "hero": "Shredder",
+      "appearances": 1014,
+      "rank_improvement_sum": -122,
+      "mean_rank_improvement": -0.1203155818540434,
+      "mean_rank25": 4.023668639053255,
+      "mean_rank75": 4.1439842209072975
+    },
+    {
+      "hero": "AncientApparition",
+      "appearances": 732,
+      "rank_improvement_sum": -92,
+      "mean_rank_improvement": -0.12568306010928962,
+      "mean_rank25": 8.773224043715848,
+      "mean_rank75": 8.898907103825136
+    },
+    {
+      "hero": "Earthshaker",
+      "appearances": 1173,
+      "rank_improvement_sum": -149,
+      "mean_rank_improvement": -0.12702472293265132,
+      "mean_rank25": 4.515771526001705,
+      "mean_rank75": 4.642796248934356
+    },
+    {
+      "hero": "Bane",
+      "appearances": 222,
+      "rank_improvement_sum": -32,
+      "mean_rank_improvement": -0.14414414414414414,
+      "mean_rank25": 8.67117117117117,
+      "mean_rank75": 8.815315315315315
+    },
+    {
+      "hero": "Elder_Titan",
+      "appearances": 136,
+      "rank_improvement_sum": -21,
+      "mean_rank_improvement": -0.15441176470588236,
+      "mean_rank25": 7.022058823529412,
+      "mean_rank75": 7.176470588235294
+    },
+    {
+      "hero": "Grimstroke",
+      "appearances": 510,
+      "rank_improvement_sum": -79,
+      "mean_rank_improvement": -0.15490196078431373,
+      "mean_rank25": 8.349019607843138,
+      "mean_rank75": 8.503921568627451
+    },
+    {
+      "hero": "Treant",
+      "appearances": 226,
+      "rank_improvement_sum": -37,
+      "mean_rank_improvement": -0.16371681415929204,
+      "mean_rank25": 8.774336283185841,
+      "mean_rank75": 8.938053097345133
+    },
+    {
+      "hero": "Disruptor",
+      "appearances": 1654,
+      "rank_improvement_sum": -286,
+      "mean_rank_improvement": -0.17291414752116083,
+      "mean_rank25": 9.010882708585248,
+      "mean_rank75": 9.183796856106408
+    },
+    {
+      "hero": "SpiritBreaker",
+      "appearances": 775,
+      "rank_improvement_sum": -147,
+      "mean_rank_improvement": -0.1896774193548387,
+      "mean_rank25": 6.9638709677419355,
+      "mean_rank75": 7.153548387096774
+    },
+    {
+      "hero": "Omniknight",
+      "appearances": 133,
+      "rank_improvement_sum": -27,
+      "mean_rank_improvement": -0.20300751879699247,
+      "mean_rank25": 6.917293233082707,
+      "mean_rank75": 7.120300751879699
+    },
+    {
+      "hero": "SandKing",
+      "appearances": 678,
+      "rank_improvement_sum": -140,
+      "mean_rank_improvement": -0.20648967551622419,
+      "mean_rank25": 3.75811209439528,
+      "mean_rank75": 3.9646017699115044
+    },
+    {
+      "hero": "Visage",
+      "appearances": 121,
+      "rank_improvement_sum": -25,
+      "mean_rank_improvement": -0.2066115702479339,
+      "mean_rank25": 3.71900826446281,
+      "mean_rank75": 3.925619834710744
+    },
+    {
+      "hero": "QueenOfPain",
+      "appearances": 1841,
+      "rank_improvement_sum": -442,
+      "mean_rank_improvement": -0.2400869092884302,
+      "mean_rank25": 3.651819663226507,
+      "mean_rank75": 3.8919065725149373
+    },
+    {
+      "hero": "Undying",
+      "appearances": 716,
+      "rank_improvement_sum": -173,
+      "mean_rank_improvement": -0.24162011173184358,
+      "mean_rank25": 7.391061452513966,
+      "mean_rank75": 7.63268156424581
+    },
+    {
+      "hero": "Mirana",
+      "appearances": 397,
+      "rank_improvement_sum": -103,
+      "mean_rank_improvement": -0.2594458438287154,
+      "mean_rank25": 7.476070528967254,
+      "mean_rank75": 7.73551637279597
+    },
+    {
+      "hero": "DeathProphet",
+      "appearances": 432,
+      "rank_improvement_sum": -117,
+      "mean_rank_improvement": -0.2708333333333333,
+      "mean_rank25": 4.0625,
+      "mean_rank75": 4.333333333333333
+    },
+    {
+      "hero": "CrystalMaiden",
+      "appearances": 1999,
+      "rank_improvement_sum": -549,
+      "mean_rank_improvement": -0.27463731865932967,
+      "mean_rank25": 8.963981990995498,
+      "mean_rank75": 9.238619309654828
+    },
+    {
+      "hero": "Tusk",
+      "appearances": 836,
+      "rank_improvement_sum": -239,
+      "mean_rank_improvement": -0.28588516746411485,
+      "mean_rank25": 8.179425837320574,
+      "mean_rank75": 8.46531100478469
+    },
+    {
+      "hero": "EarthSpirit",
+      "appearances": 392,
+      "rank_improvement_sum": -118,
+      "mean_rank_improvement": -0.3010204081632653,
+      "mean_rank25": 5.688775510204081,
+      "mean_rank75": 5.989795918367347
+    },
+    {
+      "hero": "Tidehunter",
+      "appearances": 572,
+      "rank_improvement_sum": -176,
+      "mean_rank_improvement": -0.3076923076923077,
+      "mean_rank25": 4.391608391608392,
+      "mean_rank75": 4.699300699300699
+    },
+    {
+      "hero": "VengefulSpirit",
+      "appearances": 941,
+      "rank_improvement_sum": -294,
+      "mean_rank_improvement": -0.31243358129649307,
+      "mean_rank25": 8.043570669500532,
+      "mean_rank75": 8.356004250797024
+    },
+    {
+      "hero": "Bristleback",
+      "appearances": 617,
+      "rank_improvement_sum": -193,
+      "mean_rank_improvement": -0.31280388978930307,
+      "mean_rank25": 3.739059967585089,
+      "mean_rank75": 4.051863857374392
+    },
+    {
+      "hero": "Riki",
+      "appearances": 150,
+      "rank_improvement_sum": -47,
+      "mean_rank_improvement": -0.31333333333333335,
+      "mean_rank25": 4.593333333333334,
+      "mean_rank75": 4.906666666666666
+    },
+    {
+      "hero": "Invoker",
+      "appearances": 1407,
+      "rank_improvement_sum": -443,
+      "mean_rank_improvement": -0.3148542999289268,
+      "mean_rank25": 3.5984363894811655,
+      "mean_rank75": 3.9132906894100925
+    },
+    {
+      "hero": "Oracle",
+      "appearances": 447,
+      "rank_improvement_sum": -142,
+      "mean_rank_improvement": -0.31767337807606266,
+      "mean_rank25": 8.38255033557047,
+      "mean_rank75": 8.700223713646533
+    },
+    {
+      "hero": "Dawnbreaker",
+      "appearances": 1162,
+      "rank_improvement_sum": -371,
+      "mean_rank_improvement": -0.3192771084337349,
+      "mean_rank25": 4.067125645438899,
+      "mean_rank75": 4.386402753872633
+    },
+    {
+      "hero": "MonkeyKing",
+      "appearances": 655,
+      "rank_improvement_sum": -228,
+      "mean_rank_improvement": -0.3480916030534351,
+      "mean_rank25": 4.259541984732825,
+      "mean_rank75": 4.6076335877862595
+    },
+    {
+      "hero": "Alchemist",
+      "appearances": 288,
+      "rank_improvement_sum": -104,
+      "mean_rank_improvement": -0.3611111111111111,
+      "mean_rank25": 3.1284722222222223,
+      "mean_rank75": 3.4895833333333335
+    },
+    {
+      "hero": "DarkSeer",
+      "appearances": 399,
+      "rank_improvement_sum": -148,
+      "mean_rank_improvement": -0.37092731829573933,
+      "mean_rank25": 3.9473684210526314,
+      "mean_rank75": 4.318295739348371
+    },
+    {
+      "hero": "Obsidian_Destroyer",
+      "appearances": 455,
+      "rank_improvement_sum": -171,
+      "mean_rank_improvement": -0.3758241758241758,
+      "mean_rank25": 3.589010989010989,
+      "mean_rank75": 3.964835164835165
+    },
+    {
+      "hero": "Wisp",
+      "appearances": 271,
+      "rank_improvement_sum": -103,
+      "mean_rank_improvement": -0.3800738007380074,
+      "mean_rank25": 7.922509225092251,
+      "mean_rank75": 8.302583025830259
+    },
+    {
+      "hero": "Dazzle",
+      "appearances": 531,
+      "rank_improvement_sum": -208,
+      "mean_rank_improvement": -0.391713747645951,
+      "mean_rank25": 7.111111111111111,
+      "mean_rank75": 7.502824858757062
+    },
+    {
+      "hero": "Void_Spirit",
+      "appearances": 418,
+      "rank_improvement_sum": -164,
+      "mean_rank_improvement": -0.3923444976076555,
+      "mean_rank25": 4.016746411483253,
+      "mean_rank75": 4.409090909090909
+    },
+    {
+      "hero": "StormSpirit",
+      "appearances": 1026,
+      "rank_improvement_sum": -418,
+      "mean_rank_improvement": -0.4074074074074074,
+      "mean_rank25": 3.462962962962963,
+      "mean_rank75": 3.8703703703703702
+    },
+    {
+      "hero": "Kunkka",
+      "appearances": 562,
+      "rank_improvement_sum": -246,
+      "mean_rank_improvement": -0.4377224199288256,
+      "mean_rank25": 3.316725978647687,
+      "mean_rank75": 3.7544483985765122
+    },
+    {
+      "hero": "EmberSpirit",
+      "appearances": 948,
+      "rank_improvement_sum": -432,
+      "mean_rank_improvement": -0.45569620253164556,
+      "mean_rank25": 3.845991561181435,
+      "mean_rank75": 4.301687763713081
+    },
+    {
+      "hero": "PrimalBeast",
+      "appearances": 397,
+      "rank_improvement_sum": -193,
+      "mean_rank_improvement": -0.48614609571788414,
+      "mean_rank25": 3.9974811083123427,
+      "mean_rank75": 4.483627204030227
+    },
+    {
+      "hero": "Pangolier",
+      "appearances": 878,
+      "rank_improvement_sum": -427,
+      "mean_rank_improvement": -0.4863325740318907,
+      "mean_rank25": 3.869020501138952,
+      "mean_rank75": 4.355353075170843
+    },
+    {
+      "hero": "Magnataur",
+      "appearances": 921,
+      "rank_improvement_sum": -490,
+      "mean_rank_improvement": -0.5320304017372421,
+      "mean_rank25": 4.45385450597177,
+      "mean_rank75": 4.985884907709012
+    },
+    {
+      "hero": "Pudge",
+      "appearances": 2502,
+      "rank_improvement_sum": -1402,
+      "mean_rank_improvement": -0.5603517186250999,
+      "mean_rank25": 6.014388489208633,
+      "mean_rank75": 6.574740207833733
+    },
+    {
+      "hero": "Axe",
+      "appearances": 1304,
+      "rank_improvement_sum": -810,
+      "mean_rank_improvement": -0.6211656441717791,
+      "mean_rank25": 3.6196319018404908,
+      "mean_rank75": 4.24079754601227
+    },
+    {
+      "hero": "Huskar",
+      "appearances": 357,
+      "rank_improvement_sum": -237,
+      "mean_rank_improvement": -0.6638655462184874,
+      "mean_rank25": 3.392156862745098,
+      "mean_rank75": 4.056022408963585
+    },
+    {
+      "hero": "Mars",
+      "appearances": 1202,
+      "rank_improvement_sum": -819,
+      "mean_rank_improvement": -0.6813643926788685,
+      "mean_rank25": 4.272046589018303,
+      "mean_rank75": 4.953410981697171
+    },
+    {
+      "hero": "Enigma",
+      "appearances": 176,
+      "rank_improvement_sum": -128,
+      "mean_rank_improvement": -0.7272727272727273,
+      "mean_rank25": 5.1875,
+      "mean_rank75": 5.9147727272727275
+    },
+    {
+      "hero": "Slardar",
+      "appearances": 518,
+      "rank_improvement_sum": -385,
+      "mean_rank_improvement": -0.7432432432432432,
+      "mean_rank25": 4.044401544401544,
+      "mean_rank75": 4.787644787644788
+    },
+    {
+      "hero": "Legion_Commander",
+      "appearances": 1044,
+      "rank_improvement_sum": -794,
+      "mean_rank_improvement": -0.7605363984674329,
+      "mean_rank25": 3.675287356321839,
+      "mean_rank75": 4.435823754789272
+    },
+    {
+      "hero": "Viper",
+      "appearances": 215,
+      "rank_improvement_sum": -179,
+      "mean_rank_improvement": -0.8325581395348837,
+      "mean_rank25": 3.6744186046511627,
+      "mean_rank75": 4.506976744186047
+    },
+    {
+      "hero": "AbyssalUnderlord",
+      "appearances": 286,
+      "rank_improvement_sum": -244,
+      "mean_rank_improvement": -0.8531468531468531,
+      "mean_rank25": 3.667832167832168,
+      "mean_rank75": 4.520979020979021
+    },
+    {
+      "hero": "Centaur",
+      "appearances": 774,
+      "rank_improvement_sum": -724,
+      "mean_rank_improvement": -0.9354005167958657,
+      "mean_rank25": 3.9211886304909562,
+      "mean_rank75": 4.8565891472868215
+    },
+    {
+      "hero": "NightStalker",
+      "appearances": 573,
+      "rank_improvement_sum": -537,
+      "mean_rank_improvement": -0.93717277486911,
+      "mean_rank25": 4.026178010471204,
+      "mean_rank75": 4.963350785340314
+    }
+  ]
+}

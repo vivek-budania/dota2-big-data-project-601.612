@@ -1,0 +1,46 @@
+{
+  "run": "phase3-all-20261127-q3-optimized-1",
+  "question": "q3",
+  "source": "s3a://betty/raw",
+  "output": "s3a://betty/results/phase3-all-20261127-q3-optimized-1/q3",
+  "application_id": "app-20261128033750-0001",
+  "spark_version": "4.0.1",
+  "master": "spark://spark-master:7077",
+  "aqe": "true",
+  "shuffle_partitions": "64",
+  "match_partitions": 256,
+  "broadcast_bounds": false,
+  "driver_memory": "768m",
+  "executor_memory": "1g",
+  "executor_cores": "2",
+  "started_utc": "2026-11-28T03:37:52.736683+00:00",
+  "seconds": 142.02607448099997,
+  "wall_clock_seconds": 142.02911233901978,
+  "clock_difference_seconds": 0.0030378580198089367,
+  "clock_check_passed": true,
+  "result_checks_passed": true,
+  "result_rows": 3,
+  "result": [
+    {
+      "duration_band": "30to40min",
+      "matches": 3085,
+      "mean_reversals": 1.6713128038897893,
+      "mean_reversals_per_observed_minute": 0.04594479106077834,
+      "mean_final_relative_gap": 0.14624169890233796
+    },
+    {
+      "duration_band": "40plusmin",
+      "matches": 894,
+      "mean_reversals": 2.3758389261744965,
+      "mean_reversals_per_observed_minute": 0.04470851284239592,
+      "mean_final_relative_gap": 0.11578325418531928
+    },
+    {
+      "duration_band": "under30min",
+      "matches": 5406,
+      "mean_reversals": 0.9700332963374029,
+      "mean_reversals_per_observed_minute": 0.03341920059784512,
+      "mean_final_relative_gap": 0.1779796517620643
+    }
+  ]
+}

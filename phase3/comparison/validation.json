@@ -1,0 +1,17 @@
+{
+  "runs": 24,
+  "source_sha256": "99337bc1d63a07310635def948a4a2838cf9052885c653a3a1cacbd285791fd5",
+  "same_settings": [
+    "4.0.1",
+    "true",
+    "64",
+    "768m",
+    "1g",
+    "2"
+  ],
+  "all_clocks_pass": true,
+  "all_answers_match": true,
+  "correct_variant_flags": true,
+  "event_log_metrics_independently_verified": 24,
+  "failed_tasks_in_timed_query_groups": 0
+}

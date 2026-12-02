@@ -1,0 +1,12 @@
+{
+  "checked_utc": "2026-11-28T03:39:54.779914+00:00",
+  "spark_image_id": "sha256:56e72769569572a8c7be7353642997e771aa16477ce57d1b7f4bf869c4e36ad7",
+  "docker_vm_cpus": 10,
+  "docker_vm_memory_bytes": 8319504384,
+  "input_files_verified_by_bootstrap": 940,
+  "input_bytes": 4377884335,
+  "input_location": "s3a://betty/raw",
+  "demo_slice_used": false,
+  "manifest_sha256": "ab743ec1c909cf422a6d1d46d70104fb8c2c05acfa58aeb88a76337f6c9b6a8f",
+  "idle_sleep_prevention": "caffeinate -i wrapping the benchmark runner"
+}

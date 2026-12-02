@@ -1,0 +1,23 @@
+[
+  {
+    "cached_name": "org.apache.hadoop_hadoop-aws-3.4.1.jar",
+    "filename": "hadoop-aws-3.4.1.jar",
+    "url": "https://repo.maven.apache.org/maven2/org/apache/hadoop/hadoop-aws/3.4.1/hadoop-aws-3.4.1.jar",
+    "sha256": "01334a07e179cae2b7e251f24857f11e3759108c9d6a79dcbe362a4295227da2",
+    "bytes": 865554
+  },
+  {
+    "cached_name": "software.amazon.awssdk_bundle-2.24.6.jar",
+    "filename": "bundle-2.24.6.jar",
+    "url": "https://repo.maven.apache.org/maven2/software/amazon/awssdk/bundle/2.24.6/bundle-2.24.6.jar",
+    "sha256": "890bf9f2a80488f7a8aa8277d64d13a9ea3a3cdff8607ef3b63a878d8b467b41",
+    "bytes": 558001584
+  },
+  {
+    "cached_name": "org.wildfly.openssl_wildfly-openssl-1.1.3.Final.jar",
+    "filename": "wildfly-openssl-1.1.3.Final.jar",
+    "url": "https://repo.maven.apache.org/maven2/org/wildfly/openssl/wildfly-openssl/1.1.3.Final/wildfly-openssl-1.1.3.Final.jar",
+    "sha256": "4e7d50a877822ba7561fa6a0109691b30b23a784eba3f3f8fbbf5ea866500786",
+    "bytes": 436580
+  }
+]
